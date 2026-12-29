@@ -486,7 +486,7 @@ html body.crumbs-member #header {
   gap: 8px 18px !important;
   height: auto !important;
   min-height: 0 !important;
-  margin: 0 0 18px !important;
+  margin: 14px 0 18px !important;
   padding: 0 0 8px !important;
   background: transparent !important;
   border: 0 !important;
@@ -580,12 +580,13 @@ html body.crumbs-member #userinfo_username { order: 1 !important; flex-basis: 0 
 html body.crumbs-member #userinfo_major { order: 2 !important; flex-basis: 0 !important; }
 html body.crumbs-member #userinfo_stats { order: 3 !important; flex-basis: 0 !important; }
 
-/* Username hover: stack Settings / Logout under the username */
+/* Username hover: floating Settings / Logout menu under the username chip.
+   The menu is out of flow, so the header and page do not move on hover. */
 html body.crumbs-member #userinfo > #userinfo_username:hover {
-  flex-flow: column nowrap !important;
-  align-items: stretch !important;
-  gap: 0 !important;
-  height: auto !important;
+  position: relative !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  height: 50px !important;
   min-height: 0 !important;
   max-height: none !important;
   overflow: visible !important;
@@ -594,15 +595,26 @@ html body.crumbs-member #userinfo > #userinfo_username:hover {
 
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
+  position: absolute !important;
+  top: 50px !important;
   bottom: auto !important;
-  left: auto !important;
+  left: 46px !important; /* avatar (40px) + gap (6px): menu width matches the username chip */
+  right: 0 !important;
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
-  width: calc(100% + 62px) !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: 30px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
+  top: 80px !important;
 }
 
 html body.crumbs-member #userinfo_major > li > a {
@@ -687,16 +699,24 @@ html body.crumbs-member #userinfo_username > #nav_userinfo > a.username::before 
 
 html body.crumbs-member #userinfo_username:hover #nav_useredit,
 html body.crumbs-member #userinfo_username:hover #nav_logout {
-  background: #06170e !important;
+  background: #04110a !important;
   border: 1px solid var(--ph-line) !important;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_logout {
   border-top: 0 !important;
 }
 
 html body.crumbs-member #userinfo_username:hover #nav_useredit a,
 html body.crumbs-member #userinfo_username:hover #nav_logout a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
   color: var(--ph-amber) !important;
-  font: 400 10.5px/1.8 var(--ph-mono) !important;
-  letter-spacing: .08em !important;
+  font: 400 10px/1 var(--ph-mono) !important;
+  letter-spacing: .02em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
 }
@@ -765,7 +785,7 @@ html body.crumbs-member #menu {
   flex: 1 1 100% !important;
   width: auto !important;
   height: auto !important;
-  margin: 2px 0 0 !important;
+  margin: 28px 0 0 !important; /* room for the username hover menu above the nav row */
   padding: 0 !important;
   background: none !important;
   border: 0 !important;
@@ -2000,10 +2020,6 @@ html body.crumbs-member #footer a {
     flex-basis: 300px !important;
     justify-content: flex-end !important;
   }
-  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
-  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
-    width: calc(100% + 58px) !important;
-  }
   html body.crumbs-member #menu > ul {
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -2035,10 +2051,6 @@ html body.crumbs-member #footer a {
     flex: 1 1 100% !important;
     justify-content: flex-start !important;
     padding-right: 0 !important;
-  }
-  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
-  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
-    width: 100% !important;
   }
   html body.crumbs-member #content h2,
   html body.crumbs-member .crumbs-page-title {
