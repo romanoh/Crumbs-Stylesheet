@@ -1371,7 +1371,37 @@ html body.crumbs-member .crumbs-release-art .head {
   box-shadow: none !important;
 }
 
+/* Album art: the site forces a 240px image inside a padded 240px column,
+   so the right side is clipped. Fit the image in the column, centered. */
+html body.crumbs-member .crumbs-release-art .box {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+html body#torrents.crumbs-member .crumbs-release .crumbs-release-art .box .pad,
+html body.crumbs-member .crumbs-release-art #covers .pad,
+html body.crumbs-member .crumbs-release-art .box .pad {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 10px !important;
+}
+
+html body#torrents.crumbs-member .crumbs-release .crumbs-release-art #cover_div_0 img,
+html body.crumbs-member .crumbs-release-art .box img,
 html body.crumbs-member .crumbs-release-art img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
   border: 1px solid var(--ph-line) !important;
   filter: none !important;
 }
