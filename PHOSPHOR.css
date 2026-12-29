@@ -85,7 +85,6 @@ html body.crumbs-public :is(a, button, input, select, textarea, summary, [tabind
 }
 
 /* CRT scanlines + vignette (pointer-transparent) */
-html body.crumbs-member::after,
 html body.crumbs-public::after {
   content: "";
   position: fixed;
@@ -95,7 +94,6 @@ html body.crumbs-public::after {
   background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .20) 0 1px, transparent 1px 3px);
 }
 
-html body.crumbs-member::before,
 html body.crumbs-public::before {
   content: "";
   position: fixed;
@@ -103,6 +101,38 @@ html body.crumbs-public::before {
   z-index: 99989;
   pointer-events: none;
   background: radial-gradient(115% 100% at 50% 42%, transparent 55%, rgba(0, 0, 0, .5) 100%);
+}
+
+/* Member pages: the scanline and vignette layers stay above the page
+   background and text, but below the header, menus and pictures. */
+html body.crumbs-member::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .20) 0 1px, transparent 1px 3px);
+}
+
+html body.crumbs-member::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(115% 100% at 50% 42%, transparent 55%, rgba(0, 0, 0, .5) 100%);
+}
+
+/* Pictures (album covers, avatars, logos) sit above both layers, so they
+   show without stripes or dark corners. The three image types that the
+   stock stylesheet positions itself keep their position. */
+html body.crumbs-member img:not(ul.collage_images li a img, .recent tr > td a img, .forum_post .avatar img) {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+html body.crumbs-member :is(ul.collage_images li a img, .recent tr > td a img, .forum_post .avatar img) {
+  z-index: 3 !important;
 }
 
 /* --------------------------------------------------------------------------
