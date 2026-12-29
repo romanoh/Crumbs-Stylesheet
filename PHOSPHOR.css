@@ -580,6 +580,31 @@ html body.crumbs-member #userinfo_username { order: 1 !important; flex-basis: 0 
 html body.crumbs-member #userinfo_major { order: 2 !important; flex-basis: 0 !important; }
 html body.crumbs-member #userinfo_stats { order: 3 !important; flex-basis: 0 !important; }
 
+/* Username hover: stack Settings / Logout under the username */
+html body.crumbs-member #userinfo > #userinfo_username:hover {
+  flex-flow: column nowrap !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  z-index: 2510 !important;
+}
+
+html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
+html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  width: calc(100% + 62px) !important;
+}
+
 html body.crumbs-member #userinfo_major > li > a {
   display: inline-block !important;
   padding: 0 2px !important;
@@ -1975,6 +2000,10 @@ html body.crumbs-member #footer a {
     flex-basis: 300px !important;
     justify-content: flex-end !important;
   }
+  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
+  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
+    width: calc(100% + 58px) !important;
+  }
   html body.crumbs-member #menu > ul {
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -2006,6 +2035,10 @@ html body.crumbs-member #footer a {
     flex: 1 1 100% !important;
     justify-content: flex-start !important;
     padding-right: 0 !important;
+  }
+  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
+  html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
+    width: 100% !important;
   }
   html body.crumbs-member #content h2,
   html body.crumbs-member .crumbs-page-title {
