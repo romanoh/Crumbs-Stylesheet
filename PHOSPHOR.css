@@ -651,20 +651,26 @@ html body.crumbs-member #userinfo_major > li > a:hover::after {
   color: #021208 !important;
 }
 
-html body.crumbs-member #userinfo_stats {
+/* Equal space on both sides of each divider: no gap, padding on the items. */
+html body.crumbs-member #userinfo > ul#userinfo_stats {
   gap: 0 !important;
 }
 
-html body.crumbs-member #userinfo_stats > li {
-  padding: 0 6px !important;
+html body.crumbs-member #userinfo > ul#userinfo_stats > li {
+  padding: 0 8px !important;
   font: 700 11px/1.6 var(--ph-mono) !important;
   letter-spacing: .02em !important;
   text-transform: uppercase !important;
   border-left: 1px solid var(--ph-line-soft) !important;
 }
 
-html body.crumbs-member #userinfo_stats > li:first-child {
+html body.crumbs-member #userinfo > ul#userinfo_stats > li:first-child {
+  padding-left: 0 !important;
   border-left: 0 !important;
+}
+
+html body.crumbs-member #userinfo > ul#userinfo_stats > li:last-child {
+  padding-right: 0 !important;
 }
 
 html body.crumbs-member #userinfo_stats > li a,
