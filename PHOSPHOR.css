@@ -1973,6 +1973,31 @@ html body #noty_bottomRight_layout_container .noty_bar * {
   color: var(--ph-green-hi) !important;
 }
 
+/* Home weekly grid — the site injects a 1500px min-width desktop layout.
+   Shrink it so the covers stay inside the main frame. */
+html body.crumbs-member .crumbs-home.crumbs-home-weekly {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) 250px !important;
+}
+
+html body.crumbs-member #crumbs-home-releases {
+  grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+  gap: 16px 12px !important;
+}
+
+html body.crumbs-member #crumbs-home-releases > li {
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+html body.crumbs-member #crumbs-home-releases img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
 /* --------------------------------------------------------------------------
    11. FOOTER
    -------------------------------------------------------------------------- */
@@ -2020,7 +2045,16 @@ html body.crumbs-member #footer a {
     flex-basis: 300px !important;
     justify-content: flex-end !important;
   }
+  html body.crumbs-member #menu {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
   html body.crumbs-member #menu > ul {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     margin-left: 0 !important;
@@ -2051,6 +2085,14 @@ html body.crumbs-member #footer a {
     flex: 1 1 100% !important;
     justify-content: flex-start !important;
     padding-right: 0 !important;
+  }
+  html body.crumbs-member #userinfo > ul:not(#userinfo_minor) {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    height: auto !important;
+    justify-content: flex-start !important;
   }
   html body.crumbs-member #content h2,
   html body.crumbs-member .crumbs-page-title {
