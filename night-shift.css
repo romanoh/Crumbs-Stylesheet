@@ -1,2609 +1,2056 @@
 @charset "UTF-8";
 /* ==========================================================================
-   NIGHT SHIFT · standalone dark theme for crumbs.wtf
-   Built for the live 2026 stylesheet stack:
-     style.css + theme-classic-20261120.css + seed-colours.css
-   Self-contained: no external requests and no bundled fonts.
-   The site already loads its base styles; load this file AFTER them
-   (or paste it into Stylus).
-   Palette: midnight navy, warm lamp amber, off-white ink, mint/coral counters.
+   CRUMBS.WTF — "PHOSPHOR"
+   A CRT terminal / BBS theme for the Crumbs Gazelle tracker.
+   Near-black green glass, glowing phosphor text, inverse-video bars, bracket
+   buttons, scanlines and a blinking prompt cursor. Mono everywhere.
+   Covers body.crumbs-public (entrance + login) and body.crumbs-member.
+   Single-file custom stylesheet; imports the stock base first.
    ========================================================================== */
+@import url("https://crumbs.wtf/static/styles/crumbs/style.css");
 
 :root {
-  color-scheme: dark;
-  --ns-bg: #070c16;
-  --ns-panel: #0f1727;
-  --ns-panel-2: #142036;
-  --ns-panel-3: #1c2d49;
-  --ns-well: #080e1a;
-  --ns-line: #253653;
-  --ns-line-soft: #1a2a44;
-  --ns-text: #e9eef7;
-  --ns-muted: #9bacc6;
-  --ns-faint: #6f829f;
-  --ns-amber: #ffb454;
-  --ns-amber-hi: #ffd18a;
-  --ns-amber-ink: #201402;
-  --ns-ice: #7cc7ff;
-  --ns-mint: #5fe0b0;
-  --ns-coral: #ff7b8a;
-  --ns-lilac: #bea9ff;
-  --ns-tag-bg: #1b2a44;
-  --ns-tag-fg: #d2def0;
-  --ns-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --ns-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --ns-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: dark !important;
+  --ph-bg: #050b07;
+  --ph-bg-2: #07130c;
+  --ph-panel: #08160e;
+  --ph-panel-2: #0b1f13;
+  --ph-green: #58ff9b;
+  --ph-green-hi: #c2ffd8;
+  --ph-dim: #2f9e62;
+  --ph-mute: #5f9c7c;
+  --ph-line: #1e6a41;
+  --ph-line-soft: #123f27;
+  --ph-amber: #ffb454;
+  --ph-red: #ff6b6b;
+  --ph-cyan: #6fe3ff;
+  --ph-violet: #c79bff;
+  --ph-ink: #bdf5d1;
+  --ph-up: #58ff9b;
+  --ph-down: #ff6b6b;
+  --ph-snatch: #6fe3ff;
+  --ph-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SF Mono", "Roboto Mono", Menlo, Consolas, "Courier New", monospace;
+  --crumbs-link: #bdf5d1;
 }
 
-/* ---------- page shell ---------- */
-
-html { background-color: var(--ns-bg) !important; }
-
-body.crumbs-member,
-body.crumbs-public {
-  background-color: var(--ns-bg) !important;
+/* --------------------------------------------------------------------------
+   1. THE GLASS
+   -------------------------------------------------------------------------- */
+html {
+  background-color: #030704 !important;
   background-image:
-    radial-gradient(920px 420px at 50% -110px, rgb(255 180 84 / .11), transparent 72%),
-    radial-gradient(720px 360px at 100% 0, rgb(124 199 255 / .06), transparent 70%) !important;
+    radial-gradient(130% 90% at 50% -10%, #0d2b1a 0%, #07130c 45%, #030704 100%) !important;
   background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
-  color: var(--ns-text) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 13px !important;
+}
+
+html body.crumbs-member,
+html body.crumbs-public {
+  --crumbs-link: var(--ph-ink) !important;
+  background: transparent !important;
+  color: var(--ph-ink) !important;
+  font-family: var(--ph-mono) !important;
+  font-size: 12.5px !important;
   line-height: 1.55 !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-body.crumbs-member,
-body.crumbs-public {
-  --crumbs-link: var(--ns-text) !important;
-  --ac-tag-bg: #1b2a44;
-  --ac-tag-fg: #d2def0;
-  --ac-tag-border: #31476d;
-  --ac-tag-hover-bg: #ffb454;
-  --ac-tag-hover-fg: #201402;
+html body.crumbs-member *,
+html body.crumbs-public * {
+  font-family: var(--ph-mono) !important;
 }
 
-body.crumbs-member #wrapper {
-  width: min(1240px, calc(100% - 36px)) !important;
-  max-width: 1240px !important;
-  margin-inline: auto !important;
-  background: transparent !important;
-  box-sizing: border-box !important;
+html body.crumbs-member ::selection,
+html body.crumbs-public ::selection {
+  background: var(--ph-green) !important;
+  color: #03120a !important;
 }
 
-body.crumbs-member #header {
-  background: transparent !important;
-  border: 0 !important;
+html body.crumbs-member a,
+html body.crumbs-public a {
+  color: var(--ph-ink);
+  text-decoration: none;
 }
 
-body:is(.crumbs-member, .crumbs-public) ::selection {
-  background: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
+html body.crumbs-member a:hover,
+html body.crumbs-public a:hover {
+  color: var(--ph-green-hi);
+  text-shadow: 0 0 8px rgba(88, 255, 155, .65);
 }
 
-body:is(.crumbs-member, .crumbs-public) :is(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--ns-amber) !important;
+html body.crumbs-member :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+html body.crumbs-public :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ph-amber) !important;
   outline-offset: 2px !important;
 }
 
-body.crumbs-member #content { color: var(--ns-text) !important; }
-
-body.crumbs-member #content a:hover {
-  color: var(--ns-amber-hi) !important;
-  text-decoration: underline !important;
-  text-underline-offset: 2px !important;
+/* CRT scanlines + vignette (pointer-transparent) */
+html body.crumbs-member::after,
+html body.crumbs-public::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .20) 0 1px, transparent 1px 3px);
 }
 
-/* ---------- header: user corner ---------- */
-
-body.crumbs-member #userinfo {
-  color: var(--ns-muted) !important;
-  font-size: 11px !important;
+html body.crumbs-member::before,
+html body.crumbs-public::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99989;
+  pointer-events: none;
+  background: radial-gradient(115% 100% at 50% 42%, transparent 55%, rgba(0, 0, 0, .5) 100%);
 }
 
-body.crumbs-member #userinfo_stats { gap: 4px 14px; }
-
-body.crumbs-member #userinfo #userinfo_stats > li {
-  color: var(--ns-faint) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 9.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: .09em !important;
-  line-height: 1.9 !important;
-  text-transform: uppercase !important;
-  font-variant-numeric: tabular-nums;
-}
-
-body.crumbs-member #userinfo #userinfo_stats > li a {
-  color: inherit !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #userinfo #userinfo_stats > li :is(.stat, .tooltip) {
-  color: inherit !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-}
-
-body.crumbs-member #userinfo #userinfo_stats > li#stats_seeding,
-body.crumbs-member #userinfo #userinfo_stats > li#stats_seeding .stat { color: var(--ns-mint) !important; }
-body.crumbs-member #userinfo #userinfo_stats > li#stats_leeching,
-body.crumbs-member #userinfo #userinfo_stats > li#stats_leeching .stat { color: var(--ns-coral) !important; }
-body.crumbs-member #userinfo #userinfo_stats > li#stats_ratio,
-body.crumbs-member #userinfo #userinfo_stats > li#stats_ratio .stat { color: var(--ns-amber) !important; }
-
-body.crumbs-member #userinfo_major > li {
-  margin: 0 !important;
-  padding: 0 !important;
-  background: none !important;
-}
-
-body.crumbs-member #userinfo_major > li > a {
-  display: inline-block !important;
-  padding: 2px 11px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  line-height: 1.75 !important;
-  text-decoration: none !important;
-  text-shadow: none !important;
-  transition: background .15s ease, border-color .15s ease, color .15s ease !important;
-}
-
-body.crumbs-member #userinfo_major > li > a:hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #nav_userinfo .crumbs-header-avatar {
-  background: var(--ns-panel-2) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #nav_userinfo .crumbs-header-avatar img { border-radius: 0 !important; }
-
-body.crumbs-member #userinfo_username #nav_userinfo > a.username {
-  background: none !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  text-shadow: none !important;
-}
-
-body.crumbs-member #userinfo_username #nav_userinfo > a.username:hover {
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
-}
-
-/* account dropdown + small menu trigger */
-
-body.crumbs-member #userinfo #userinfo_minor,
-body.crumbs-member #userinfo #userinfo_minor::before {
-  background-color: var(--ns-panel-2) !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor {
-  border-radius: 10px !important;
-  box-shadow: inset 0 0 0 1px var(--ns-line) !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb454' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l7 7 7-7'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: 20px 20px !important;
-  border-radius: 10px !important;
-  filter: none !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor:hover,
-body.crumbs-member #userinfo #userinfo_minor:hover::before {
-  background-color: var(--ns-panel-3) !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor:hover {
-  box-shadow: inset 0 0 0 1px var(--ns-amber) !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor > li a { display: none !important; }
-
-body.crumbs-member #userinfo #userinfo_minor:hover > li a {
-  display: block !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor > li,
-body.crumbs-member #userinfo_minor:hover > li {
-  background: var(--ns-panel-2) !important;
-  border-color: var(--ns-line) !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor a,
-body.crumbs-member #userinfo #userinfo_minor:hover > li a {
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-}
-
-body.crumbs-member #userinfo #userinfo_minor a:hover,
-body.crumbs-member #userinfo #userinfo_minor:hover > li a:hover {
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #userinfo_username :is(#nav_useredit, #nav_logout) {
-  background: var(--ns-panel-2) !important;
-  border: 0 !important;
-  border-radius: 9px !important;
-  box-shadow: 0 14px 30px rgb(0 0 0 / .45) !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #userinfo_username :is(#nav_useredit, #nav_logout) a {
-  color: var(--ns-text) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 34px !important;
-  padding: 0 12px !important;
-}
-
-body.crumbs-member #userinfo_username :is(#nav_useredit, #nav_logout):hover {
-  background: var(--ns-panel-3) !important;
-}
-
-body.crumbs-member #userinfo_username :is(#nav_useredit, #nav_logout) a:hover {
-  color: var(--ns-amber-hi) !important;
-  background: none !important;
-}
-
-/* ---------- menu: a single dark tab strip ---------- */
-
-body.crumbs-member #menu {
-  background: var(--ns-panel) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-  margin: 0 0 10px !important;
-  padding: 5px !important;
-  box-shadow: 0 10px 28px rgb(0 0 0 / .2) !important;
-}
-
-body.crumbs-member #menu > ul {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-start !important;
-  align-items: center !important;
-  gap: 2px !important;
-  width: 100% !important;
+/* --------------------------------------------------------------------------
+   2. PUBLIC GATE — BOOT SCREEN
+   -------------------------------------------------------------------------- */
+html body.crumbs-public #maincontent {
+  min-height: 100vh !important;
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
-  border: 0 !important;
 }
 
-body.crumbs-member #menu > ul > li {
+html body.crumbs-public #logo {
+  width: min(600px, 84vw) !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+html body.crumbs-public #logo a.crumbs-brand {
+  display: block !important;
+  width: 100% !important;
+  line-height: 0 !important;
+  background: none !important;
+}
+
+html body.crumbs-public #logo .crumbs-wordmark {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  filter: grayscale(1) brightness(0) invert(1) sepia(1) saturate(14) hue-rotate(78deg) brightness(.9) drop-shadow(0 0 7px rgba(88, 255, 155, .65)) !important;
+}
+
+html body.crumbs-public .crumbs-entrance {
+  position: relative !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 72px 24px 60px !important;
+  background: transparent !important;
+}
+
+html body.crumbs-public .crumbs-entrance::before {
+  content: "CRUMBS TRACKER // SECURE SHELL // NODE 07 // LINK: STABLE";
+  position: absolute;
+  z-index: 0;
+  top: 24px;
+  left: 30px;
+  right: 30px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--ph-line-soft);
+  color: var(--ph-mute);
+  font: 400 10px/1.5 var(--ph-mono);
+  letter-spacing: .2em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html body.crumbs-public .crumbs-entrance::after {
+  content: "SIGNAL: ▮▮▮▮▯▯▯   RX 12.4 KB/S   TX 3.1 KB/S   AWAITING INPUT";
+  position: absolute;
+  z-index: 0;
+  bottom: 22px;
+  left: 30px;
+  right: 30px;
+  color: var(--ph-mute);
+  font: 400 10px/1.5 var(--ph-mono);
+  letter-spacing: .18em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html body.crumbs-public .crumbs-entrance #logo,
+html body.crumbs-public .crumbs-entrance .main {
+  position: relative;
+  z-index: 1;
+}
+
+html body.crumbs-public .crumbs-entrance #logo {
+  width: min(580px, 82vw) !important;
+  margin: 0 auto 30px !important;
+}
+
+html body.crumbs-public .crumbs-entrance .main {
+  width: 100% !important;
+  max-width: 700px !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+html body.crumbs-public .crumbs-poem {
+  display: inline-block !important;
+  margin: 0 auto !important;
+  padding: 4px 0 4px 20px !important;
+  border-left: 3px solid var(--ph-green) !important;
+  color: var(--ph-ink) !important;
+  font: 400 14.5px/1.9 var(--ph-mono) !important;
+  letter-spacing: .01em !important;
+  text-align: left !important;
+  text-shadow: 0 0 10px rgba(88, 255, 155, .18);
+}
+
+html body.crumbs-public .crumbs-poem p {
+  margin: 0 !important;
+}
+
+html body.crumbs-public .crumbs-poem p::before {
+  content: "> ";
+  color: var(--ph-green);
+  opacity: .85;
+}
+
+html body.crumbs-public .crumbs-poem p:nth-child(1)::before { content: "user@crumbs:~$ "; color: var(--ph-dim); }
+
+html body.crumbs-public .crumbs-poem p:last-child::after {
+  content: "▌";
+  margin-left: 4px;
+  color: var(--ph-green);
+  text-shadow: 0 0 8px rgba(88, 255, 155, .8);
+  animation: ph-blink 1.15s steps(1) infinite;
+}
+
+@keyframes ph-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+html body.crumbs-public .crumbs-entrance .actions {
+  margin-top: 34px;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar {
+  display: inline-flex !important;
+  gap: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  width: auto !important;
+  font-size: 14px !important;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a {
+  display: inline-block !important;
+  padding: 9px 40px 8px !important;
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  border: 1px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 22px rgba(88, 255, 155, .45), 0 0 2px rgba(88, 255, 155, .9) !important;
+  font: 700 14px/1.4 var(--ph-mono) !important;
+  letter-spacing: .22em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a::before {
+  content: "> ";
+  color: #021208;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a::after {
+  content: "_";
+  margin-left: 2px;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a:hover {
+  background: var(--ph-amber) !important;
+  border-color: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  box-shadow: 0 0 26px rgba(255, 180, 84, .5), 0 0 2px rgba(255, 180, 84, .9) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. PUBLIC GATE — LOGIN TERMINAL
+   -------------------------------------------------------------------------- */
+html body.crumbs-public > #maincontent > #logo {
+  width: min(480px, 80vw) !important;
+  margin: 54px auto 26px !important;
+}
+
+html body.crumbs-public .auth {
+  box-sizing: border-box !important;
+  width: min(460px, 92vw) !important;
+  margin: 0 auto 52px !important;
+  padding: 20px 24px 22px !important;
+  background: rgba(6, 18, 11, .88) !important;
+  border: 1px solid var(--ph-line) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px #020604, 0 0 34px rgba(88, 255, 155, .12), inset 0 0 40px rgba(88, 255, 155, .035) !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+}
+
+html body.crumbs-public .auth::before {
+  content: "// AUTHENTICATION REQUIRED";
+  display: block;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--ph-line-soft);
+  color: var(--ph-amber);
+  font: 700 10.5px/1.4 var(--ph-mono);
+  letter-spacing: .16em;
+}
+
+html body.crumbs-public .auth::after {
+  content: "// SESSION ENCRYPTED · 256-BIT · NODE 07";
+  display: block;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ph-line-soft);
+  color: var(--ph-mute);
+  font: 400 9.5px/1.4 var(--ph-mono);
+  letter-spacing: .14em;
+}
+
+html body.crumbs-public .auth-form > div {
+  margin: 0 0 10px !important;
+}
+
+html body.crumbs-public .auth-form label {
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 3px !important;
+  color: var(--ph-dim) !important;
+  font: 700 10px/1.4 var(--ph-mono) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+}
+
+html body.crumbs-public .auth-form label::before {
+  content: "> ";
+  color: var(--ph-green);
+}
+
+html body.crumbs-public .auth-form input[type="text"],
+html body.crumbs-public .auth-form input[type="password"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 7px 9px !important;
+  background: #030b06 !important;
+  color: var(--ph-green-hi) !important;
+  border: 1px solid var(--ph-line) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, .6) !important;
+  font: 400 13px/1.4 var(--ph-mono) !important;
+  caret-color: var(--ph-green);
+}
+
+html body.crumbs-public .auth-form input:focus {
+  outline: none !important;
+  border-color: var(--ph-green) !important;
+  box-shadow: 0 0 0 1px var(--ph-green), 0 0 14px rgba(88, 255, 155, .28) !important;
+}
+
+html body.crumbs-public .auth-form input::placeholder {
+  color: var(--ph-mute) !important;
+  opacity: .7 !important;
+}
+
+html body.crumbs-public .auth-form input[type="checkbox"] {
+  width: 14px !important;
+  height: 14px !important;
+  accent-color: var(--ph-green) !important;
+  vertical-align: -2px;
+}
+
+html body.crumbs-public #password-toggle {
+  display: inline-block;
+  width: 22px;
+  margin-left: 2px;
+  cursor: pointer;
+  vertical-align: -3px;
+}
+
+html body.crumbs-public #login-buttons {
+  margin-top: 14px !important;
+  text-align: center !important;
+}
+
+html body.crumbs-public #login-buttons > div {
+  margin: 0 0 6px !important;
+}
+
+html body.crumbs-public input[type="submit"].submit,
+html body.crumbs-public .auth-form input[type="submit"] {
+  padding: 8px 36px !important;
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 18px rgba(88, 255, 155, .38) !important;
+  font: 700 12px/1.4 var(--ph-mono) !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+
+html body.crumbs-public input[type="submit"].submit:hover,
+html body.crumbs-public .auth-form input[type="submit"]:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  box-shadow: 0 0 20px rgba(255, 180, 84, .45) !important;
+}
+
+html body.crumbs-public .auth-form > a,
+html body.crumbs-public #login-buttons a {
+  display: inline-block !important;
+  margin: 2px 0 0 !important;
+  color: var(--ph-amber) !important;
+  font: 400 10.5px/1.6 var(--ph-mono) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-public .auth-form > a::before,
+html body.crumbs-public #login-buttons a::before {
+  content: "[ ";
+  color: var(--ph-dim);
+}
+
+html body.crumbs-public .auth-form > a::after,
+html body.crumbs-public #login-buttons a::after {
+  content: " ]";
+  color: var(--ph-dim);
+}
+
+html body.crumbs-public .auth-form > a:hover,
+html body.crumbs-public #login-buttons a:hover {
+  color: var(--ph-green-hi) !important;
+  text-shadow: 0 0 8px rgba(88, 255, 155, .6);
+}
+
+/* --------------------------------------------------------------------------
+   4. MEMBER CHROME — TERMINAL FRAME, STATUS BAR, MENU, SEARCH
+   -------------------------------------------------------------------------- */
+html body.crumbs-member #wrapper {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: min(1200px, calc(100% - 40px)) !important;
+  max-width: none !important;
+  margin: 20px auto 36px !important;
+  padding: 0 22px 22px !important;
+  background: rgba(5, 13, 8, .80) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px #010402, 0 0 44px rgba(88, 255, 155, .09), inset 0 0 80px rgba(88, 255, 155, .025) !important;
+}
+
+html body.crumbs-member #wrapper::before {
+  content: "┌─[ crumbs@wtf: ~/tracker ]─────────────────────────────────────────────────────────[ ● LINK UP ]─┐";
+  display: block;
+  margin: 0 0 12px !important;
+  padding: 9px 0 8px !important;
+  border-bottom: 1px solid var(--ph-line-soft);
+  color: var(--ph-dim);
+  font: 400 10.5px/1.4 var(--ph-mono);
+  letter-spacing: .06em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+html body.crumbs-member #header {
+  opacity: 1 !important;
+  position: relative !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 18px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 18px !important;
+  padding: 0 0 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ph-line-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.crumbs-member #logo {
+  position: static !important;
+  order: 0 !important;
+  flex: 0 0 auto !important;
+  width: 250px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+html body.crumbs-member #logo a {
+  display: block !important;
+  width: 250px !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  text-indent: 0 !important;
+}
+
+html body.crumbs-member #logo .crumbs-wordmark {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  filter: grayscale(1) brightness(0) invert(1) sepia(1) saturate(14) hue-rotate(78deg) brightness(.9) drop-shadow(0 0 6px rgba(88, 255, 155, .55)) !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Status bar user info */
+html body.crumbs-member #userinfo {
+  position: relative !important;
+  order: 1 !important;
+  flex: 1 1 520px !important;
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px 12px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 62px 0 0 !important;
+  background: none !important;
+  font-family: var(--ph-mono) !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  text-align: right !important;
+}
+
+html body.crumbs-member #userinfo > ul:not(#userinfo_minor) {
+  display: inline-flex !important;
+  flex-flow: row nowrap !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 2px 10px !important;
+  white-space: nowrap !important;
+  position: static !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: none !important;
+  font-size: 11px !important;
+}
+
+html body.crumbs-member #userinfo > ul > li {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+}
+
+html body.crumbs-member #userinfo_username { order: 1 !important; flex-basis: 0 !important; }
+html body.crumbs-member #userinfo_major { order: 2 !important; flex-basis: 0 !important; }
+html body.crumbs-member #userinfo_stats { order: 3 !important; flex-basis: 0 !important; }
+
+html body.crumbs-member #userinfo_major > li > a {
+  display: inline-block !important;
+  padding: 0 2px !important;
+  color: var(--ph-ink) !important;
+  font: 400 11px/1.7 var(--ph-mono) !important;
+  letter-spacing: .02em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #userinfo_major > li > a::before {
+  content: "[";
+  margin-right: 3px;
+  color: var(--ph-dim);
+}
+
+html body.crumbs-member #userinfo_major > li > a::after {
+  content: "]";
+  margin-left: 3px;
+  color: var(--ph-dim);
+}
+
+html body.crumbs-member #userinfo_major > li > a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 12px rgba(88, 255, 155, .4);
+}
+
+html body.crumbs-member #userinfo_major > li > a:hover::before,
+html body.crumbs-member #userinfo_major > li > a:hover::after {
+  color: #021208 !important;
+}
+
+html body.crumbs-member #userinfo_stats {
+  gap: 0 !important;
+}
+
+html body.crumbs-member #userinfo_stats > li {
+  padding: 0 6px !important;
+  font: 700 11px/1.6 var(--ph-mono) !important;
+  letter-spacing: .02em !important;
+  text-transform: uppercase !important;
+  border-left: 1px solid var(--ph-line-soft) !important;
+}
+
+html body.crumbs-member #userinfo_stats > li:first-child {
+  border-left: 0 !important;
+}
+
+html body.crumbs-member #userinfo_stats > li a,
+html body.crumbs-member #userinfo_stats > li span,
+html body.crumbs-member #userinfo_stats > li .stat {
+  color: inherit !important;
+  font: inherit !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #userinfo_stats > #stats_seeding { color: var(--ph-green) !important; text-shadow: 0 0 8px rgba(88, 255, 155, .35); }
+html body.crumbs-member #userinfo_stats > #stats_leeching { color: var(--ph-red) !important; text-shadow: 0 0 8px rgba(255, 107, 107, .3); }
+html body.crumbs-member #userinfo_stats > #stats_ratio { color: var(--ph-cyan) !important; text-shadow: 0 0 8px rgba(111, 227, 255, .3); }
+
+html body.crumbs-member #userinfo_username > #nav_userinfo > a.username,
+html body.crumbs-member #nav_userinfo > a.username {
+  display: inline-block !important;
+  padding: 1px 10px !important;
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  font: 700 12px/1.6 var(--ph-mono) !important;
+  letter-spacing: .06em !important;
+  text-transform: none !important;
+  box-shadow: 0 0 14px rgba(88, 255, 155, .38) !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member #userinfo_username > #nav_userinfo > a.username::before {
+  content: "@";
+  opacity: .55;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_useredit,
+html body.crumbs-member #userinfo_username:hover #nav_logout {
+  background: #06170e !important;
+  border: 1px solid var(--ph-line) !important;
+  border-top: 0 !important;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_useredit a,
+html body.crumbs-member #userinfo_username:hover #nav_logout a {
+  color: var(--ph-amber) !important;
+  font: 400 10.5px/1.8 var(--ph-mono) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_useredit a:hover,
+html body.crumbs-member #userinfo_username:hover #nav_logout a:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  text-shadow: none !important;
+}
+
+/* Drop-down "more" trigger (stock 52px geometry) */
+html body.crumbs-member #userinfo #userinfo_minor {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 52px !important;
+  height: 52px !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor,
+html body.crumbs-member #userinfo #userinfo_minor::before {
+  background-color: #04110a !important;
+  border: 1px solid var(--ph-line) !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2358ff9b' stroke-width='2.6'%3E%3Cpath d='M5 8l7 7 7-7'/%3E%3C/svg%3E") !important;
+  background-size: 22px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: drop-shadow(0 0 4px rgba(88, 255, 155, .5)) !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor:hover,
+html body.crumbs-member #userinfo #userinfo_minor:hover::before {
+  background-color: #0a2416 !important;
+  border-color: var(--ph-green) !important;
+  box-shadow: 0 0 14px rgba(88, 255, 155, .3) !important;
+}
+
+html body.crumbs-member #userinfo_minor:hover > li {
+  background: #04110a !important;
+  border: 1px solid var(--ph-line) !important;
+  border-top: 0 !important;
+}
+
+html body.crumbs-member #userinfo_minor a {
+  color: var(--ph-ink) !important;
+  font: 400 10.5px/1.9 var(--ph-mono) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #userinfo_minor:hover a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  text-shadow: none !important;
+}
+
+/* Menu — bracketed commands */
+html body.crumbs-member #menu {
+  position: static !important;
+  order: 2 !important;
+  flex: 1 1 100% !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+html body.crumbs-member #menu > ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: 2px 4px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 0 0 -8px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: none !important;
+}
+
+html body.crumbs-member #menu > ul > li {
+  position: relative !important;
+  float: none !important;
+  display: block !important;
   flex: 0 0 auto !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
-  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
 }
 
-body.crumbs-member #menu > ul > li > a {
+html body.crumbs-member #menu > ul > li > a {
   display: block !important;
-  height: auto !important;
-  padding: 8px 15px !important;
-  background: transparent !important;
-  color: var(--ns-muted) !important;
-  border: 0 !important;
-  border-radius: 8px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: .01em !important;
-  line-height: 1.35 !important;
-  text-align: center !important;
+  padding: 5px 10px !important;
+  background: none !important;
+  color: var(--ph-ink) !important;
+  font: 700 11.5px/1.4 var(--ph-mono) !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
   text-decoration: none !important;
   text-shadow: none !important;
-  transition: background .15s ease, color .15s ease !important;
 }
 
-body.crumbs-member #menu > ul > li:hover { background: var(--ns-panel-2) !important; }
-
-body.crumbs-member #menu > ul > li:hover > a {
-  background: transparent !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
+html body.crumbs-member #menu > ul > li > a::before {
+  content: "[";
+  margin-right: 2px;
+  color: var(--ph-dim);
+  font-weight: 400;
 }
 
-body.crumbs-member #menu > ul > li.active { background: var(--ns-amber) !important; }
-
-body.crumbs-member #menu > ul > li.active > a,
-body.crumbs-member #menu > ul > li.active > a:hover {
-  background: transparent !important;
-  border-bottom-color: transparent !important;
-  color: var(--ns-amber-ink) !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
+html body.crumbs-member #menu > ul > li > a::after {
+  content: "]";
+  margin-left: 2px;
+  color: var(--ph-dim);
+  font-weight: 400;
 }
 
-body.crumbs-member #menu > ul > #nav_staff { margin-left: auto !important; }
-body.crumbs-member #menu > ul > #nav_staff > a { color: var(--ns-faint) !important; }
-
-/* ---------- search strip ---------- */
-
-body.crumbs-member #searchbars {
-  margin: 0 0 14px !important;
-  padding: 0 !important;
-  background: transparent !important;
+html body.crumbs-member #menu > ul > li:hover {
+  border-color: var(--ph-line) !important;
+  background: rgba(88, 255, 155, .08) !important;
 }
 
-body.crumbs-member #searchbars > ul {
+html body.crumbs-member #menu > ul > li:hover > a {
+  color: var(--ph-green-hi) !important;
+  text-shadow: 0 0 8px rgba(88, 255, 155, .55) !important;
+}
+
+html body.crumbs-member #menu > ul > li.active {
+  background: var(--ph-green) !important;
+  border-color: var(--ph-green) !important;
+  box-shadow: 0 0 14px rgba(88, 255, 155, .35) !important;
+}
+
+html body.crumbs-member #menu > ul > li.active > a {
+  color: #021208 !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member #menu > ul > li.active > a::before,
+html body.crumbs-member #menu > ul > li.active > a::after {
+  color: #021208 !important;
+}
+
+html body.crumbs-member #menu .crumbs-browse-options {
+  background: #04110a !important;
+  border: 1px solid var(--ph-line) !important;
+  border-radius: 0 !important;
+}
+
+html body.crumbs-member #menu .crumbs-browse-options a {
+  color: var(--ph-amber) !important;
+  font: 400 10.5px/1.8 var(--ph-mono) !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member #menu .crumbs-browse-options a:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member #menu summary {
+  color: var(--ph-ink) !important;
+}
+
+/* Search strip */
+html body.crumbs-member #searchbars {
+  position: static !important;
+  order: 3 !important;
+  flex: 1 1 100% !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 2px 0 0 !important;
+  padding: 0 0 2px !important;
+  background: none !important;
+}
+
+html body.crumbs-member #searchbars ul,
+html body.crumbs-member #searchbars > ul {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
   gap: 8px !important;
-  width: 100% !important;
+  width: auto !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 8px !important;
-  background: var(--ns-panel) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-}
-
-body.crumbs-member #searchbars > ul > li {
-  flex: 1 1 160px !important;
-  min-width: 0 !important;
-  margin: 0 !important;
   padding: 0 !important;
   background: none !important;
 }
 
-body.crumbs-member #searchbars > ul > li + li { margin-left: 0 !important; }
-body.crumbs-member #searchbars .search_form { background: none !important; }
-
-body.crumbs-member #searchbars input[type="text"],
-body.crumbs-member #searchbars input[type="search"],
-body.crumbs-member #searchbars input:not([type]) {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: 34px !important;
-  padding: 6px 11px !important;
-  background: var(--ns-well) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12px !important;
-}
-
-body.crumbs-member #searchbars input:focus {
-  border-color: var(--ns-amber) !important;
-  box-shadow: 0 0 0 3px rgb(255 180 84 / .14) !important;
-}
-
-body.crumbs-member #searchbars input::placeholder {
-  color: var(--ns-faint) !important;
-  opacity: 1 !important;
-}
-
-/* ---------- titles, linkboxes, notices ---------- */
-
-body.crumbs-member #content { padding: 8px 0 28px !important; background: transparent !important; }
-
-body.crumbs-member #content .thin > .header {
-  display: flex !important;
-  flex: 1 1 100% !important;
-  flex-wrap: wrap !important;
-  align-items: flex-end !important;
-  justify-content: space-between !important;
-  gap: 8px 14px !important;
-  width: 100% !important;
-  margin: 8px 0 14px !important;
-  padding: 0 !important;
-  background: none !important;
-  border: 0 !important;
-}
-
-body.crumbs-member #content :is(.thin > .header > h2, .thin > .header h2, .thin > h2),
-body.crumbs-member .crumbs-page-title {
-  display: block !important;
-  flex: 1 1 auto !important;
+html body.crumbs-member #searchbars li {
+  position: static !important;
+  flex: 1 1 220px !important;
   width: auto !important;
   margin: 0 !important;
-  padding: 0 0 0 14px !important;
-  background: none !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-left: 3px solid var(--ns-amber) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 30px !important;
-  font-weight: 600 !important;
-  letter-spacing: -.01em !important;
-  line-height: 1.2 !important;
-  text-align: left !important;
-  text-shadow: none !important;
-  text-transform: none !important;
-}
-
-body.crumbs-member #content h3 {
-  color: var(--ns-text) !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 22px !important;
-  font-weight: 600 !important;
-  letter-spacing: -.005em !important;
-}
-
-body.crumbs-member #content h4 {
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: .09em !important;
-  text-transform: uppercase !important;
-}
-
-body.crumbs-member #content .linkbox {
-  margin: 10px 0 14px !important;
   padding: 0 !important;
-  background: none !important;
-  border: 0 !important;
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-  font-weight: 500 !important;
-  line-height: 1.9 !important;
-  text-align: left !important;
-  letter-spacing: 0 !important;
 }
 
-body.crumbs-member #content .linkbox br { display: none !important; }
-
-/* pagination: the current page is a bare <b>, other pages are <a><b>…</b></a> */
-body.crumbs-member #content .linkbox > b {
-  display: inline-block !important;
-  padding: 2px 10px !important;
-  background: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-  line-height: 1.6 !important;
-}
-
-body.crumbs-member #content .linkbox a {
-  color: var(--ns-muted) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .linkbox a b {
-  display: inline-block !important;
-  margin: 1px 0 !important;
-  padding: 2px 9px !important;
-  background: var(--ns-panel) !important;
-  color: var(--ns-muted) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  font-weight: 600 !important;
-  line-height: 1.6 !important;
-}
-
-body.crumbs-member #content .linkbox a:hover {
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .linkbox a:hover b {
-  background: var(--ns-panel-3) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-hi) !important;
-}
-
-/* action links beside a page title (Upload, Subscribe, Bookmarks…) */
-body.crumbs-member #content .linkbox > a.brackets,
-body.crumbs-member #content .linkbox > span.brackets,
-body.crumbs-member #content .linkbox > strong {
-  display: inline-flex !important;
-  align-items: center !important;
-  min-height: 28px !important;
-  box-sizing: border-box !important;
-  margin: 0 4px 4px 0 !important;
-  padding: 3px 11px !important;
-  background: var(--ns-panel) !important;
-  color: var(--ns-muted) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1.5 !important;
-  text-decoration: none !important;
-  text-transform: none !important;
-}
-
-body.crumbs-member #content .linkbox > a.brackets:hover,
-body.crumbs-member #content .linkbox > strong:hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .thin > #alerts {
-  flex: 1 1 100% !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
+html body.crumbs-member #searchbars form,
+html body.crumbs-member #searchbars .search_form {
   margin: 0 !important;
   padding: 0 !important;
+  background: none !important;
 }
 
-body.crumbs-member .alertbar,
-body.crumbs-member .alertbar.alertbar-staff,
-body.crumbs-member .alertbar.alertbar-user {
+html body.crumbs-member #searchbars input[type="text"],
+html body.crumbs-member #searchbars input[type="search"] {
   box-sizing: border-box !important;
   width: 100% !important;
-  margin-bottom: 14px !important;
-  padding: 11px 14px !important;
-  background: linear-gradient(90deg, rgb(255 180 84 / .12), var(--ns-panel) 62%) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-left: 3px solid var(--ns-amber) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-  text-align: left !important;
-}
-
-body.crumbs-member .alertbar strong,
-body.crumbs-member .alertbar b {
-  color: var(--ns-amber-hi) !important;
-  font-weight: 700 !important;
-}
-
-body.crumbs-member .alertbar a { color: var(--ns-amber) !important; }
-
-/* ---------- boxes & panels ---------- */
-
-body.crumbs-member #wrapper .box,
-body.crumbs-member #wrapper .box2,
-body.crumbs-member #wrapper .crumbs-extra-card,
-body.crumbs-member #wrapper .torrent_description {
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .16) !important;
-}
-
-body.crumbs-member #wrapper :is(.box, .box2) > :is(.head, .colhead, .colhead_dark),
-body.crumbs-member #wrapper :is(.head, .colhead, .colhead_dark, .artist-discog-section-header) {
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  border-radius: 0 !important;
-  padding: 9px 13px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12px !important;
-  font-weight: 650 !important;
-  letter-spacing: .02em !important;
-  box-shadow: none !important;
-}
-
-body.crumbs-member #wrapper :is(.head, .colhead, .colhead_dark) :is(a, strong) {
-  color: inherit !important;
-}
-
-body.crumbs-member #wrapper .pad,
-body.crumbs-member #wrapper .body {
-  padding: 14px 15px !important;
-  color: var(--ns-text) !important;
-}
-
-body.crumbs-member #wrapper .pad > :first-child { margin-top: 0 !important; }
-body.crumbs-member #wrapper .pad > :last-child { margin-bottom: 0 !important; }
-body.crumbs-member #wrapper .pad p { line-height: 1.7 !important; }
-
-body.crumbs-member #wrapper .crumbs-section-heading {
-  margin: 22px 0 10px !important;
-  padding: 0 !important;
-  background: none !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 23px !important;
-  font-weight: 600 !important;
-  letter-spacing: -.01em !important;
-  line-height: 1.3 !important;
-  text-transform: none !important;
-}
-
-body.crumbs-member #wrapper blockquote {
-  margin: 12px 0 !important;
-  padding: 10px 14px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-left: 3px solid var(--ns-line) !important;
-  border-radius: 0 8px 8px 0 !important;
-}
-
-body.crumbs-member #wrapper :is(pre, code) {
-  background: var(--ns-well) !important;
-  color: var(--ns-amber-hi) !important;
-  border: 1px solid var(--ns-line-soft) !important;
-  border-radius: 6px !important;
-}
-
-/* ---------- global tables & rows ---------- */
-
-body.crumbs-member #wrapper td,
-body.crumbs-member #wrapper th {
-  border-color: var(--ns-line-soft) !important;
-}
-
-body.crumbs-member .rowa,
-body.crumbs-member .rowb {
-  border-top-color: var(--ns-line-soft) !important;
-}
-
-body.crumbs-member .rowa:nth-child(odd),
-body.crumbs-member .rowb:nth-child(odd) {
-  background-color: var(--ns-panel-2) !important;
-}
-
-body.crumbs-member .rowa:nth-child(even),
-body.crumbs-member .rowb:nth-child(even) {
-  background-color: var(--ns-panel) !important;
-}
-
-body.crumbs-member #discog_table > div.box.center,
-body.crumbs-member .artist-discog-section-header {
-  background: var(--ns-panel-2) !important;
-  border-color: var(--ns-line) !important;
-}
-
-body.crumbs-member .poll .graph { background-color: var(--ns-panel-3) !important; }
-body.crumbs-member #musicbrainz_popup { background-color: var(--ns-panel) !important; }
-
-/* ---------- tags: small navy pills, amber on hover ---------- */
-
-body.crumbs-member #wrapper .tags a,
-body.crumbs-member #wrapper .box_tags a,
-body.crumbs-member #wrapper #taglist td a,
-body.crumbs-member #wrapper .collage_table .td_info .tags a,
-body.crumbs-member #wrapper a.tag,
-body.crumbs-member #wrapper a.tags,
-body.crumbs-member a.tags,
-body.crumbs-member a.tag {
-  display: inline-block !important;
-  padding: 2px 9px !important;
-  background: var(--ns-tag-bg) !important;
-  color: var(--ns-tag-fg) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-  line-height: 1.55 !important;
-  text-decoration: none !important;
-  transition: background .14s ease, color .14s ease, border-color .14s ease !important;
-}
-
-body.crumbs-member #wrapper .tags a:hover,
-body.crumbs-member #wrapper .box_tags a:hover,
-body.crumbs-member #wrapper #taglist td a:hover,
-body.crumbs-member #wrapper #taglist td a:focus,
-body.crumbs-member #wrapper .collage_table .td_info .tags a:hover,
-body.crumbs-member #wrapper a.tag:hover,
-body.crumbs-member #wrapper a.tags:hover,
-body.crumbs-member a.tags:hover,
-body.crumbs-member a.tag:hover,
-body.crumbs-member #torrent_table .group .tags a:not(:empty):hover,
-body.crumbs-member #discog_table .tags a:hover,
-body#top10.crumbs-member .tags a:hover,
-body.crumbs-member #taglist td a:hover,
-body.crumbs-member #user #requests .tags a:hover,
-body.crumbs-member #artist .sidebar .box_tags a:hover,
-body.crumbs-member .collage_table .td_info .tags a:not(:empty):hover,
-body.crumbs-member table.torrent_table.cats.m_table td.td_info.big_info div.group_info.clear div.tags a:hover,
-body.crumbs-member table.torrent_table.cats.checkboxes.border.m_table td.td_info.big_info div.group_info.clear div.tags a:hover,
-body.crumbs-member #userhistory div.group_info.clear div.tags a:hover,
-body#torrents.crumbs-member div.box.box_tags li > a:first-child:hover {
-  background: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  border-color: var(--ns-amber) !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-  transition: none !important;
-}
-
-/* ---------- browse search & filter form (OPSnet markup) ---------- */
-
-body.crumbs-member #content form.search_form {
-  margin: 0 0 12px !important;
-  padding: 0 !important;
-  background: none !important;
-  overflow: visible !important;
-}
-
-body.crumbs-member #content .filter_torrents.box {
-  margin: 0 0 12px !important;
-  padding: 0 !important;
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .16) !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #content .filter_torrents > .head {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  flex-wrap: wrap !important;
-  gap: 6px 12px !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 8px 13px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-faint) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  font-size: 11px !important;
-}
-
-body.crumbs-member #content .filter_torrents > .head :is(span, a) {
-  float: none !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .filter_torrents > .head a:hover {
-  color: var(--ns-amber-hi) !important;
-  text-decoration: underline !important;
-}
-
-body.crumbs-member #content .filter_torrents #ft_container {
-  padding: 12px 14px 14px !important;
-  background: transparent !important;
-  color: var(--ns-text) !important;
-}
-
-body.crumbs-member #content .filter_torrents table.layout {
-  width: 100% !important;
-  margin: 0 0 6px !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-collapse: collapse !important;
-  box-shadow: none !important;
-}
-
-body.crumbs-member #content .filter_torrents table.layout tr {
-  background: transparent !important;
-  border: 0 !important;
-}
-
-body.crumbs-member #content .filter_torrents table.layout td {
-  padding: 4px 5px !important;
-  background: transparent !important;
-  color: var(--ns-muted) !important;
-  border: 0 !important;
-  font-size: 11.5px !important;
-  line-height: 1.45 !important;
-  vertical-align: middle !important;
-}
-
-body.crumbs-member #content .filter_torrents table.layout td.label {
-  width: 160px !important;
-  padding-right: 12px !important;
-  color: var(--ns-faint) !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 9px !important;
-  font-weight: 700 !important;
-  letter-spacing: .08em !important;
-  line-height: 1.3 !important;
-  text-align: right !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
-}
-
-body.crumbs-member #content .filter_torrents table.layout td.ft_edition_expand,
-body.crumbs-member #content .filter_torrents table.layout td.center {
-  text-align: center !important;
-}
-
-body.crumbs-member #content .filter_torrents input[type="text"],
-body.crumbs-member #content .filter_torrents input[type="search"] {
-  box-sizing: border-box !important;
-  width: min(100%, 440px) !important;
-  height: 30px !important;
-  padding: 4px 9px !important;
-  background: var(--ns-well) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12px !important;
-}
-
-body.crumbs-member #content .filter_torrents input:focus,
-body.crumbs-member #content .filter_torrents select:focus {
-  border-color: var(--ns-amber) !important;
-  box-shadow: 0 0 0 3px rgb(255 180 84 / .14) !important;
-}
-
-body.crumbs-member #content .filter_torrents select {
-  height: 30px !important;
-  max-width: 100% !important;
-  padding: 3px 24px 3px 8px !important;
-  background-color: var(--ns-well) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-}
-
-body.crumbs-member #content .filter_torrents label {
-  color: var(--ns-muted) !important;
-  font-size: 11px !important;
-}
-
-body.crumbs-member #content .filter_torrents table.cat_list {
-  border-top: 1px dashed var(--ns-line-soft) !important;
-  margin-top: 8px !important;
-  padding-top: 4px !important;
-}
-
-body.crumbs-member #content .filter_torrents table.cat_list tr.label td {
-  padding: 6px 4px 3px !important;
-  background: none !important;
-  color: var(--ns-faint) !important;
-  border: 0 !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 9px !important;
-  font-weight: 700 !important;
-  letter-spacing: .07em !important;
-  text-align: left !important;
-  text-transform: uppercase !important;
-}
-
-body.crumbs-member #content .filter_torrents #taglist td {
-  padding: 2px 3px !important;
-  text-align: left !important;
-}
-
-body.crumbs-member #content .filter_torrents #taglist td a {
-  display: inline-block !important;
-  padding: 2px 9px !important;
-  background: var(--ns-tag-bg) !important;
-  color: var(--ns-tag-fg) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-  line-height: 1.55 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .filter_torrents #taglist td a:hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .filter_torrents #ft_container a.brackets {
-  display: inline-block !important;
-  margin: 2px 4px 2px 0 !important;
-  padding: 2px 10px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-muted) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  line-height: 1.6 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .filter_torrents #ft_container a.brackets:hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #content .filter_torrents .ft_submit {
-  display: flex !important;
-  flex-flow: row wrap !important;
-  align-items: center !important;
-  gap: 8px !important;
-  margin: 12px 0 0 !important;
-  padding: 12px 0 0 !important;
-  border: 0 !important;
-  border-top: 1px solid var(--ns-line-soft) !important;
-}
-
-body.crumbs-member #content .filter_torrents .ft_submit span {
-  order: 0 !important;
-  float: none !important;
-  margin-right: auto !important;
-  color: var(--ns-faint) !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-}
-
-body.crumbs-member #content .filter_torrents .ft_submit input[type="submit"],
-body.crumbs-member #content .filter_torrents .ft_submit input[type="button"] {
   height: 32px !important;
-  margin: 0 !important;
-  padding: 0 14px !important;
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
-}
-
-body.crumbs-member #content .filter_torrents .ft_submit input[type="submit"]:hover,
-body.crumbs-member #content .filter_torrents .ft_submit input[type="button"]:hover {
-  background: var(--ns-panel-2) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-hi) !important;
-}
-
-body.crumbs-member #content .filter_torrents .ft_submit input.search_button {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  font-weight: 700 !important;
-}
-
-body.crumbs-member #content .filter_torrents .ft_submit input.search_button:hover {
-  background: var(--ns-amber-hi) !important;
-  border-color: var(--ns-amber-hi) !important;
-  color: var(--ns-amber-ink) !important;
-}
-
-/* ---------- torrent browse table (9-column OPSnet layout) ---------- */
-
-body.crumbs-member #wrapper #torrent_table,
-body.crumbs-member #wrapper table.torrent_table {
-  width: 100% !important;
-  margin: 0 0 8px !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-collapse: separate !important;
-  border-spacing: 0 3px !important;
-  table-layout: auto !important;
-  box-shadow: none !important;
-  font-size: 12px !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr {
-  background: transparent !important;
-  border: 0 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table td {
-  border-color: var(--ns-line-soft) !important;
-}
-
-/* header row */
-
-body.crumbs-member #wrapper #torrent_table tr.colhead {
-  background: transparent !important;
-  border: 0 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.colhead > td {
-  padding: 7px 8px !important;
-  background: transparent !important;
-  color: var(--ns-faint) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
+  padding: 5px 10px !important;
+  background: #030b06 !important;
+  color: var(--ph-green-hi) !important;
+  border: 1px solid var(--ph-line-soft) !important;
   border-radius: 0 !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 9.5px !important;
+  font: 400 12px/1.4 var(--ph-mono) !important;
+  caret-color: var(--ph-green);
+}
+
+html body.crumbs-member #searchbars input::placeholder {
+  color: var(--ph-mute) !important;
+  opacity: .75 !important;
+}
+
+html body.crumbs-member #searchbars input:focus {
+  outline: none !important;
+  border-color: var(--ph-green) !important;
+  box-shadow: 0 0 0 1px var(--ph-green), 0 0 12px rgba(88, 255, 155, .22) !important;
+}
+
+/* Content shell */
+html body.crumbs-member #content {
+  background: transparent !important;
+  padding: 0 !important;
+  color: var(--ph-ink) !important;
+}
+
+html body.crumbs-member #content h2,
+html body.crumbs-member .crumbs-page-title {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 4px 0 12px !important;
+  padding: 2px 14px 3px !important;
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 20px rgba(88, 255, 155, .35) !important;
+  font: 700 17px/1.45 var(--ph-mono) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member #content h2::before {
+  content: "> ";
+}
+
+html body.crumbs-member #content h2::after {
+  content: " _";
+}
+
+html body.crumbs-member #content h2 * {
+  color: inherit !important;
+  font: inherit !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member #content :is(h3, h4, h5) {
+  color: var(--ph-amber) !important;
+  font-family: var(--ph-mono) !important;
   font-weight: 700 !important;
   letter-spacing: .1em !important;
-  line-height: 1.4 !important;
-  text-align: right !important;
   text-transform: uppercase !important;
-  vertical-align: middle !important;
-  white-space: nowrap !important;
 }
 
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.m_th_left {
-  text-align: left !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.small,
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.cats_col {
-  width: 1px !important;
-  min-width: 0 !important;
-  max-width: 1px !important;
+html body.crumbs-member .crumbs-section-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  margin: 20px 0 8px !important;
   padding: 0 !important;
-  font-size: 0 !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.snatches { color: var(--ns-lilac) !important; }
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.seeders { color: var(--ns-mint) !important; }
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.leechers { color: var(--ns-coral) !important; }
-
-body.crumbs-member #wrapper #torrent_table tr.colhead > td :is(a, strong, span, img) {
-  color: inherit !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.sign {
-  width: 56px !important;
-  text-align: right !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.colhead > td.sign img {
-  display: inline-block !important;
-  max-width: 16px !important;
-  max-height: 14px !important;
-  vertical-align: middle !important;
-}
-
-/* group header row */
-
-body.crumbs-member #wrapper #torrent_table tr.group > td {
-  padding: 10px 8px !important;
-  background: linear-gradient(90deg, var(--ns-panel-3) 0%, var(--ns-panel-2) 64%, var(--ns-panel) 100%) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-top: 1px solid var(--ns-line) !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  border-radius: 0 !important;
-  vertical-align: middle !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_collapse {
-  width: 28px !important;
-  min-width: 28px !important;
-  max-width: 28px !important;
-  padding: 0 0 0 6px !important;
-  border-left: 3px solid var(--ns-amber) !important;
-  border-radius: 10px 0 0 10px !important;
-  text-align: center !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group > td.cats_col {
-  width: 1px !important;
-  min-width: 0 !important;
-  max-width: 1px !important;
-  padding: 0 !important;
-  border-left: 0 !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group > td.cats_col > div {
-  display: none !important;
-  border: 0 !important;
   background: none !important;
+  color: var(--ph-amber) !important;
+  border: 0 !important;
+  font: 700 12px/1.5 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
 }
 
-body.crumbs-member #wrapper #torrent_table tr.group > td:last-child {
-  border-right: 1px solid var(--ns-line) !important;
-  border-radius: 0 10px 10px 0 !important;
+html body.crumbs-member .crumbs-section-heading::before {
+  content: "//";
+  color: var(--ph-dim);
+  letter-spacing: 0;
 }
 
-body.crumbs-member #wrapper #torrent_table .hide_torrents > a,
-body.crumbs-member #wrapper #torrent_table .show_torrents > a {
-  display: block !important;
-  width: 18px !important;
-  margin: 0 auto !important;
-  color: var(--ns-amber) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
-  text-align: center !important;
-  text-decoration: none !important;
+html body.crumbs-member .crumbs-section-heading::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ph-line), transparent);
 }
 
-body.crumbs-member #wrapper #torrent_table tr.group div.group_image {
-  float: left !important;
-  width: 58px !important;
-  height: 58px !important;
-  margin: 0 14px 2px 8px !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .group_image img {
-  display: block !important;
-  float: none !important;
-  width: 58px !important;
-  height: 58px !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  object-fit: cover !important;
-  background: var(--ns-well) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 7px !important;
-  box-shadow: 0 5px 14px rgb(0 0 0 / .35) !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .group_info {
-  display: flow-root !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-  font-weight: 400 !important;
-  line-height: 1.5 !important;
-  overflow-wrap: anywhere !important;
-  word-break: normal !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .group_info > a,
-body.crumbs-member #wrapper #torrent_table tr.group .group_info strong,
-body.crumbs-member #wrapper #torrent_table tr.group .group_info strong a {
-  color: var(--ns-text) !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 18px !important;
-  font-weight: 600 !important;
-  letter-spacing: -.005em !important;
-  line-height: 1.3 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .group_info > a:hover,
-body.crumbs-member #wrapper #torrent_table tr.group .group_info strong a:hover {
-  background: none !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .group_info > span:first-child {
-  float: right !important;
-  display: inline-flex !important;
+/* Linkbox + breadcrumbs */
+html body.crumbs-member .linkbox {
+  display: flex !important;
+  flex-wrap: wrap !important;
   align-items: center !important;
   gap: 6px !important;
-  margin: 2px 0 0 10px !important;
-  color: var(--ns-faint) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .add_bookmark,
-body.crumbs-member #wrapper #torrent_table tr.group .remove_bookmark {
-  display: inline-flex !important;
-  float: none !important;
-  margin: 0 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .add_bookmark a,
-body.crumbs-member #wrapper #torrent_table tr.group .remove_bookmark a {
-  display: inline-block !important;
-  padding: 2px 9px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-muted) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  line-height: 1.55 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group .add_bookmark a:hover,
-body.crumbs-member #wrapper #torrent_table tr.group .remove_bookmark a:hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .tags {
-  display: block !important;
-  margin-top: 5px !important;
-  color: transparent !important;
-  font-size: 0 !important;
-  line-height: 1 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .tags a {
-  display: inline-block !important;
-  margin: 2px 4px 2px 0 !important;
-  padding: 2px 9px !important;
-  background: var(--ns-tag-bg) !important;
-  color: var(--ns-tag-fg) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-  line-height: 1.55 !important;
-  text-decoration: none !important;
-  visibility: visible !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .tags a:hover,
-body.crumbs-member #wrapper #torrent_table .tags a:focus {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-  transition: none !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .tags a:empty {
-  display: none !important;
-}
-
-/* stat cells */
-
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_time,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > td.td_time {
-  color: var(--ns-faint) !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 10px !important;
-  font-weight: 400 !important;
-  white-space: nowrap !important;
-  text-align: left !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group > :is(td.td_size, td.td_snatched, td.td_seeders, td.td_leechers),
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > :is(td.number_column, td.td_size, td.td_filecount) {
-  font-family: var(--ns-mono) !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
   font-size: 11px !important;
-  font-variant-numeric: tabular-nums !important;
-  white-space: nowrap !important;
-  text-align: right !important;
 }
 
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_snatched,
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_snatched a,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent td.td_snatched,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent td.td_snatched a { color: var(--ns-lilac) !important; font-weight: 700 !important; }
-
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_seeders,
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_seeders a,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent td.td_seeders,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent td.td_seeders a { color: var(--ns-mint) !important; font-weight: 700 !important; }
-
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_leechers,
-body.crumbs-member #wrapper #torrent_table tr.group > td.td_leechers a,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent td.td_leechers,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent td.td_leechers a { color: var(--ns-coral) !important; font-weight: 700 !important; }
-
-/* edition strip inside the browse table */
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent.edition > td,
-body.crumbs-member #wrapper #torrent_table tr.group_torrent > td.edition_info {
-  position: relative !important;
-  width: auto !important;
-  min-width: 0 !important;
-  padding: 7px 10px 7px 40px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-amber-hi) !important;
-  border: 0 !important;
-  border-top: 1px solid var(--ns-line) !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  border-left: 3px solid var(--ns-line) !important;
-  border-right: 1px solid var(--ns-line-soft) !important;
-  border-radius: 0 !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: .03em !important;
-  line-height: 1.5 !important;
-  text-transform: uppercase !important;
-  white-space: normal !important;
-  vertical-align: middle !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent.edition > td.edition_info strong {
-  font-weight: 600 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent.edition .edition_info a.edition_toggle {
-  position: absolute !important;
-  left: 13px !important;
-  top: 50% !important;
-  display: block !important;
-  width: 16px !important;
-  margin: 0 !important;
-  color: var(--ns-amber) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  transform: translateY(-50%) !important;
-}
-
-/* torrent rows */
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > td {
-  position: static !important;
-  float: none !important;
-  padding: 8px 8px !important;
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line-soft) !important;
-  border-radius: 0 !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12px !important;
-  line-height: 1.45 !important;
-  vertical-align: middle !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > td.td_info {
-  padding-left: 86px !important;
-  border-left: 3px solid transparent !important;
-  border-right: 1px solid var(--ns-line-soft) !important;
-  border-radius: 0 !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > td:last-child {
-  border-right: 1px solid var(--ns-line-soft) !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition):hover > td {
-  background: var(--ns-panel-2) !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition):hover > td.td_info {
-  border-left-color: var(--ns-amber) !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .torrent_links_block {
-  float: none !important;
-  display: inline !important;
-  margin: 0 4px 0 0 !important;
-  color: var(--ns-faint) !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  white-space: nowrap !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .torrent_links_block a {
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .torrent_links_block a[title="Download"] {
-  color: var(--ns-amber) !important;
-}
-
-body.crumbs-member #wrapper #torrent_table .torrent_links_block a:hover {
-  background: none !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: underline !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) td.td_info > a {
-  color: var(--ns-text) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) td.td_info > a:hover {
-  background: none !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: underline !important;
-  text-underline-offset: 2px !important;
-}
-
-body.crumbs-member #wrapper .tl_free {
+html body.crumbs-member .linkbox > a,
+html body.crumbs-member .linkbox > span,
+html body.crumbs-member .linkbox > strong,
+html body.crumbs-member .linkbox .brackets {
   display: inline-block !important;
-  margin: 0 4px 0 0 !important;
-  padding: 1px 6px !important;
-  background: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  border: 0 !important;
-  border-radius: 4px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 8.5px !important;
-  font-weight: 800 !important;
-  letter-spacing: .06em !important;
-  line-height: 1.6 !important;
-  text-transform: uppercase !important;
-  visibility: visible !important;
-}
-
-/* ---------- forms & buttons ---------- */
-
-body:is(.crumbs-member, .crumbs-public) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]), select, textarea, [contenteditable="true"]) {
-  background-color: var(--ns-well) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
+  padding: 2px 9px !important;
+  background: rgba(88, 255, 155, .05) !important;
+  color: var(--ph-ink) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  caret-color: var(--ns-amber) !important;
-  accent-color: var(--ns-amber) !important;
+  font: 400 10.5px/1.6 var(--ph-mono) !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
 }
 
-body:is(.crumbs-member, .crumbs-public) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]), select, textarea):focus {
-  border-color: var(--ns-amber) !important;
-  box-shadow: 0 0 0 3px rgb(255 180 84 / .14) !important;
+html body.crumbs-member .linkbox > a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  border-color: var(--ph-green) !important;
+  box-shadow: 0 0 12px rgba(88, 255, 155, .35) !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .breadcrumbs,
+html body.crumbs-member .linkbox .breadcrumbs {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  margin: 0 0 10px auto !important;
+  padding: 3px 10px !important;
+  background: rgba(88, 255, 155, .06) !important;
+  color: var(--ph-amber) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  box-shadow: none !important;
+  font: 400 10.5px/1.6 var(--ph-mono) !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .breadcrumbs a,
+html body.crumbs-member .linkbox .breadcrumbs a {
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ph-green) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member .breadcrumbs a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  text-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. BOXES, TABLES, CARDS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member .box,
+html body.crumbs-member .crumbs-extra-card,
+html body.crumbs-member .torrent_description,
+html body.crumbs-member table.layout,
+html body.crumbs-member table.border,
+html body.crumbs-member table.collage_table,
+html body.crumbs-member #torrent_details,
+html body.crumbs-member #discog_table,
+html body.crumbs-member .pad.box,
+html body.crumbs-member .box.pad {
+  --c: var(--ph-green);
+  background: rgba(7, 20, 12, .74) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--ph-ink) !important;
+}
+
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+1) { --c: var(--ph-green); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+2) { --c: var(--ph-amber); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+3) { --c: var(--ph-cyan); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+4) { --c: var(--ph-violet); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+5) { --c: var(--ph-red); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n) { --c: var(--ph-green); }
+
+html body.crumbs-member #wrapper .head,
+html body.crumbs-member .box > .head,
+html body.crumbs-member .crumbs-extra-card > .head,
+html body.crumbs-member .crumbs-extra-card > h4,
+html body.crumbs-member .torrent_description > .head,
+html body.crumbs-member .artist-discog-section-header,
+html body.crumbs-member .crumbs-card-header {
+  padding: 6px 12px !important;
+  background: color-mix(in srgb, var(--c, var(--ph-green)) 13%, #06130c) !important;
+  color: var(--c, var(--ph-green)) !important;
+  border: 0 !important;
+  border-left: 3px solid var(--c, var(--ph-green)) !important;
+  border-radius: 0 !important;
+  font: 700 11px/1.55 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--c, var(--ph-green)) 40%, transparent) !important;
+}
+
+html body.crumbs-member .box > .head::before,
+html body.crumbs-member .crumbs-extra-card > .head::before,
+html body.crumbs-member .torrent_description > .head::before,
+html body.crumbs-member .crumbs-extra-card > h4::before {
+  content: "// ";
+  opacity: .6;
+  letter-spacing: 0;
+}
+
+html body.crumbs-member .head :is(a, strong, span, h3, h4),
+html body.crumbs-member .colhead :is(a, strong, span) {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-shadow: inherit !important;
+}
+
+html body.crumbs-member .box .pad,
+html body.crumbs-member .box .body,
+html body.crumbs-member .torrent_description .body,
+html body.crumbs-member .torrent_description .pad {
+  padding: 12px 14px !important;
+  background: transparent !important;
+}
+
+/* Tables */
+html body.crumbs-member #content table {
+  background: transparent !important;
+}
+
+html body.crumbs-member table.torrent_table {
+  border: 1px solid var(--ph-line-soft) !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  background: rgba(4, 12, 7, .62) !important;
+  box-shadow: 0 0 28px rgba(0, 0, 0, .35) !important;
+}
+
+html body.crumbs-member .torrent_table td,
+html body.crumbs-member .torrent_table th {
+  padding: 8px 10px !important;
+  border-bottom: 1px solid var(--ph-line-soft) !important;
+  color: var(--ph-ink);
+  vertical-align: middle;
+}
+
+html body.crumbs-member :is(.colhead, .colhead_dark) {
+  background: #0b2516 !important;
   outline: 0 !important;
 }
 
-body:is(.crumbs-member, .crumbs-public) ::placeholder {
-  color: var(--ns-faint) !important;
-  opacity: 1 !important;
+html body.crumbs-member :is(.colhead, .colhead_dark) > td {
+  padding: 8px 10px !important;
+  background: #0b2516 !important;
+  color: var(--ph-green) !important;
+  border-top: 1px solid var(--ph-line) !important;
+  border-bottom: 1px solid var(--ph-line) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  font: 700 10px/1.5 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 0 8px rgba(88, 255, 155, .28);
 }
 
-body:is(.crumbs-member, .crumbs-public) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
-  accent-color: var(--ns-amber) !important;
+html body.crumbs-member :is(.colhead, .colhead_dark) > td :is(a, span, strong) {
+  color: var(--ph-green) !important;
 }
 
-body:is(.crumbs-member, .crumbs-public) select option {
-  background: var(--ns-panel);
-  color: var(--ns-text);
-}
-
-body.crumbs-member #wrapper :is(input[type="submit"], input[type="button"], input[type="reset"]) {
-  padding: 7px 14px !important;
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
-}
-
-body.crumbs-member #wrapper :is(input[type="submit"], input[type="button"], input[type="reset"]):hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-}
-
-body.crumbs-member #wrapper button:not(.brackets):not(.crumbs-search-text-action):not(.forum-post-like):not(.crumbs-torrent-thanks):not(:empty):not(:has(svg)):not(:has(img)) {
-  padding: 6px 12px !important;
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
-}
-
-body.crumbs-member #wrapper button:not(.brackets):not(.crumbs-search-text-action):not(.forum-post-like):not(.crumbs-torrent-thanks):not(:empty):not(:has(svg)):not(:has(img)):hover {
-  background: var(--ns-panel-2) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-hi) !important;
-}
-
-body.crumbs-member #wrapper .crumbs-follow-choices {
-  background: var(--ns-panel-2) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 9px !important;
-  box-shadow: 0 14px 32px rgb(0 0 0 / .45) !important;
-}
-
-body.crumbs-member #wrapper .crumbs-follow-choices button:hover {
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-amber-hi) !important;
-}
-
-/* ---------- home page ---------- */
-
-body.crumbs-member .crumbs-home > .main_column {
-  width: 100% !important;
-  max-width: 980px !important;
-  margin-inline: auto !important;
-}
-
-body.crumbs-member #wrapper .crumbs-home .news_post {
-  margin-bottom: 16px !important;
-  background: var(--ns-panel) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .14) !important;
-}
-
-body.crumbs-member #wrapper .crumbs-home .news_post > .head {
-  padding: 15px 18px 0 !important;
+html body.crumbs-member .rowa,
+html body.crumbs-member .rowb,
+html body.crumbs-member table.layout tr,
+html body.crumbs-member table.border tr,
+html body.crumbs-member #torrent_details tr,
+html body.crumbs-member .forum_index tr,
+html body.crumbs-member .collage_table tr,
+html body.crumbs-member .torrent_table .group_torrent,
+html body.crumbs-member .torrent_table tr.group_torrent {
   background: transparent !important;
-  border: 0 !important;
-  color: var(--ns-text) !important;
 }
 
-body.crumbs-member #wrapper .crumbs-home .news_post > .head strong {
-  color: var(--ns-text) !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 21px !important;
-  font-weight: 600 !important;
-  letter-spacing: -.005em !important;
+html body.crumbs-member .rowb,
+html body.crumbs-member table.layout tr:nth-child(even),
+html body.crumbs-member .forum_index tr.rowb,
+html body.crumbs-member .torrent_table tr.group ~ tr.group_torrent.edition {
+  background: rgba(88, 255, 155, .035) !important;
 }
 
-body.crumbs-member #wrapper .crumbs-home .news_post > .pad {
-  padding: 8px 18px 16px !important;
+html body.crumbs-member .rowa > td,
+html body.crumbs-member .rowb > td {
   background: transparent !important;
-  color: var(--ns-muted) !important;
-  font-size: 13px !important;
-  line-height: 1.7 !important;
 }
 
-body.crumbs-member #wrapper .crumbs-home #more_news {
-  background: transparent !important;
-  border: 0 !important;
-  text-align: right !important;
+html body.crumbs-member .torrent_table tr.group,
+html body.crumbs-member #discog_table tr.group {
+  --g: var(--ph-green);
+  background: color-mix(in srgb, var(--g) 12%, #06130c) !important;
 }
 
-body.crumbs-member #wrapper .crumbs-home #more_news .head {
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+2 of .group) { --g: var(--ph-amber); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+3 of .group) { --g: var(--ph-cyan); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+4 of .group) { --g: var(--ph-violet); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+5 of .group) { --g: var(--ph-red); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+6 of .group) { --g: var(--ph-green); }
+
+html body.crumbs-member .torrent_table tr.group > td:first-child {
+  box-shadow: inset 3px 0 0 var(--g) !important;
 }
 
-body.crumbs-member .crumbs-home-extras {
-  border-top: 1px solid var(--ns-line) !important;
-  color: var(--ns-muted) !important;
+html body.crumbs-member .torrent_table tr.group > td {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--g) 40%, var(--ph-line-soft)) !important;
 }
 
-body.crumbs-member .crumbs-latest summary,
-body.crumbs-member .crumbs-home-extras summary {
-  color: var(--ns-amber) !important;
-  font-weight: 600 !important;
+html body.crumbs-member .torrent_table tr.group_torrent:hover,
+html body.crumbs-member .torrent_table tr.rowa:hover,
+html body.crumbs-member .torrent_table tr.rowb:hover {
+  background: rgba(88, 255, 155, .08) !important;
 }
 
-body.crumbs-member .crumbs-community {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
-  gap: 14px !important;
-  align-items: start !important;
+html body.crumbs-member .group_info {
+  word-break: normal !important;
+  overflow-wrap: anywhere;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
 }
 
-body.crumbs-member .crumbs-community .box {
-  min-width: 0 !important;
-  margin: 0 !important;
+html body.crumbs-member .group_info strong,
+html body.crumbs-member .group_info > a,
+html body.crumbs-member .big_info .group_info > a:first-child {
+  color: var(--g, var(--ph-green)) !important;
+  font: 700 14.5px/1.4 var(--ph-mono) !important;
+  letter-spacing: .02em !important;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--g, var(--ph-green)) 35%, transparent);
 }
 
-body.crumbs-member .crumbs-home #last_uploads .collage_images {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  list-style: none !important;
+html body.crumbs-member .group_info a:hover {
+  background: var(--g, var(--ph-green)) !important;
+  color: #021208 !important;
+  text-shadow: none !important;
 }
 
-body.crumbs-member .crumbs-home #last_uploads .collage_images li {
+html body.crumbs-member .group_torrent .edition_info a,
+html body.crumbs-member .group_torrent .edition_info a:first-child {
+  position: static !important;
+  display: inline !important;
+  left: auto !important;
+  top: auto !important;
   width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-}
-
-body.crumbs-member .crumbs-home #last_uploads img {
-  display: block !important;
-  width: 74px !important;
-  height: 74px !important;
-  object-fit: cover !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-}
-
-body.crumbs-member #footer {
-  clear: both !important;
-  margin-top: 10px !important;
-  padding: 22px 0 28px !important;
-  background: transparent !important;
-  border-top: 1px solid var(--ns-line) !important;
-  color: var(--ns-faint) !important;
-  font-size: 11px !important;
-  text-align: center !important;
-}
-
-body.crumbs-member #footer p { margin: 4px 0 !important; }
-body.crumbs-member #footer a { color: var(--ns-muted) !important; }
-body.crumbs-member #footer a:hover { color: var(--ns-amber-hi) !important; }
-
-/* ---------- release page: shared structure ---------- */
-
-body.crumbs-member #torrents .crumbs-release > .header {
-  padding-bottom: 12px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  margin-bottom: 16px !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
   text-align: left !important;
+  color: var(--ph-amber) !important;
+  text-decoration: none !important;
 }
 
-body.crumbs-member #torrents .crumbs-release > .header h2 {
-  margin: 0 0 4px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  color: var(--ns-text) !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 28px !important;
-  font-weight: 600 !important;
-  line-height: 1.25 !important;
-  text-transform: none !important;
+html body.crumbs-member .group_torrent .edition_info a:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  text-shadow: none !important;
 }
 
-body.crumbs-member #torrents .crumbs-release-meta {
-  color: var(--ns-muted) !important;
+html body.crumbs-member .group_torrent .edition_info {
+  padding-left: 10px !important;
+  color: var(--ph-mute) !important;
   font-size: 11.5px !important;
 }
 
-body.crumbs-member #torrents :is(.crumbs-release-top, .crumbs-modern-ready .crumbs-release-top) {
-  display: grid !important;
-  grid-template-columns: minmax(170px, 220px) minmax(240px, 1.25fr) minmax(300px, 1fr) !important;
-  gap: 24px !important;
-  align-items: stretch !important;
-  margin-bottom: 16px !important;
-  padding: 0 0 18px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
+html body.crumbs-member .torrent_table .group_torrent > td:first-child {
+  padding-left: 14px !important;
+  color: var(--ph-mute) !important;
+  font: 400 11px/1.5 var(--ph-mono) !important;
+  white-space: nowrap;
 }
 
-body.crumbs-member #torrents .crumbs-release-art { min-width: 0 !important; }
+html body.crumbs-member .torrent_table .group_torrent > td:first-child a {
+  color: var(--ph-green) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
 
-body.crumbs-member #torrents .crumbs-release-art .box {
+html body.crumbs-member .torrent_table .group_torrent > td:first-child a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+}
+
+html body.crumbs-member .number_column,
+html body.crumbs-member .td_size {
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap;
+}
+
+/* Release page */
+html body.crumbs-member #torrents .crumbs-release-top {
+  padding: 16px !important;
+  background: rgba(7, 20, 12, .78) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-left: 3px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, .3) !important;
+  gap: 20px !important;
+}
+
+html body.crumbs-member .crumbs-release-art .box,
+html body.crumbs-member .crumbs-release-art .head {
   background: transparent !important;
   border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.crumbs-member .crumbs-release-art img {
+  border: 1px solid var(--ph-line) !important;
+  filter: saturate(.85) contrast(1.05);
+}
+
+html body.crumbs-member .crumbs-release .crumbs-release-meta {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 0 10px !important;
+  padding: 1px 8px !important;
+  background: rgba(255, 180, 84, .10) !important;
+  color: var(--ph-amber) !important;
+  border: 1px solid rgba(255, 180, 84, .45) !important;
+  font: 700 10px/1.7 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-release .crumbs-release-meta::before {
+  content: "// ";
+  opacity: .6;
+}
+
+html body.crumbs-member .crumbs-release-summary dt {
+  color: var(--ph-dim) !important;
+  font: 700 10px/1.6 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-release-summary dd {
+  color: var(--ph-ink) !important;
+}
+
+html body.crumbs-member .crumbs-download,
+html body.crumbs-member #torrents .crumbs-release .crumbs-download {
+  display: inline-block !important;
+  padding: 9px 22px 8px !important;
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 20px rgba(88, 255, 155, .38) !important;
+  font: 700 12.5px/1.4 var(--ph-mono) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .crumbs-download::before {
+  content: ">> ";
+  letter-spacing: 0;
+}
+
+html body.crumbs-member .crumbs-download:hover,
+html body.crumbs-member #torrents .crumbs-release .crumbs-download:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  box-shadow: 0 0 22px rgba(255, 180, 84, .45) !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .crumbs-token-download {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--ph-amber) !important;
+  font: 400 11px/1.6 var(--ph-mono) !important;
+}
+
+html body.crumbs-member .crumbs-token-download a {
+  color: var(--ph-amber) !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member .crumbs-token-download a:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .crumbs-release-tools {
+  margin: 14px 0 0 !important;
+  border-top: 1px dashed var(--ph-line-soft) !important;
+}
+
+html body.crumbs-member .crumbs-release-tools > summary,
+html body.crumbs-member .crumbs-latest summary {
+  width: fit-content !important;
+  padding: 8px 0 3px !important;
+  background: none !important;
+  color: var(--ph-amber) !important;
+  font: 700 10.5px/1.6 var(--ph-mono) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  cursor: pointer;
+}
+
+html body.crumbs-member .crumbs-release-tools > summary::before {
+  content: "[+] ";
+  color: var(--ph-dim);
+}
+
+html body.crumbs-member :is(.crumbs-actions-menu, .crumbs-edition-menu, .crumbs-follow-choices) {
+  background: #04110a !important;
+  border: 1px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 16px rgba(88, 255, 155, .22) !important;
+}
+
+html body.crumbs-member .crumbs-release-table {
+  width: 100% !important;
+  margin: 14px 0 !important;
+  background: rgba(4, 12, 7, .62) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-collapse: collapse !important;
+}
+
+html body.crumbs-member .crumbs-release-table th {
+  padding: 7px 10px !important;
+  background: #0b2516 !important;
+  color: var(--ph-green) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ph-line) !important;
+  border-bottom: 1px solid var(--ph-line) !important;
+  font: 700 10px/1.5 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+}
+
+html body.crumbs-member .crumbs-release-table td {
+  padding: 8px 10px !important;
+  background: transparent !important;
+  color: var(--ph-ink) !important;
+  border-bottom: 1px solid var(--ph-line-soft) !important;
+  font-size: 12px !important;
+}
+
+html body.crumbs-member .crumbs-release-table tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+html body.crumbs-member .crumbs-release-table tr:hover td {
+  background: rgba(88, 255, 155, .07) !important;
+}
+
+html body.crumbs-member .crumbs-release-table td a {
+  color: var(--ph-green) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member .crumbs-release-table td a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+}
+
+html body.crumbs-member .crumbs-release-editions,
+html body.crumbs-member .crumbs-release-genres {
+  background: rgba(255, 180, 84, .06) !important;
+  border: 1px dashed rgba(255, 180, 84, .4) !important;
+  border-radius: 0 !important;
+}
+
+html body.crumbs-member .crumbs-browse-drawer > td,
+html body.crumbs-member .crumbs-drawer-panel {
+  background: rgba(88, 255, 155, .05) !important;
+  border-color: var(--ph-line-soft) !important;
+}
+
+html body.crumbs-member .crumbs-browse-pagination,
+html body.crumbs-member .crumbs-browse-view-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: fit-content !important;
+  margin-top: 12px;
+  padding: 4px 8px !important;
+  background: rgba(88, 255, 155, .05) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+}
+
+html body.crumbs-member .crumbs-browse-pagination a {
+  padding: 1px 7px !important;
+  color: var(--ph-green) !important;
+  font-weight: 700;
+}
+
+html body.crumbs-member .crumbs-browse-pagination a:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. SEED / LEECH / SNATCH, FLAGS, TAGS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member :is(.crumbs-count-seed, .crumbs-drawer-seed, .crumbs-seeders, .td_seeders, .crumbs-up, .is-good),
+html body.crumbs-member :is(.crumbs-count-seed, .crumbs-drawer-seed, .crumbs-seeders, .td_seeders, .crumbs-up, .is-good) *,
+html body.crumbs-member #torrent_table .td_seeders {
+  color: var(--ph-green) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 8px rgba(88, 255, 155, .35);
+}
+
+html body.crumbs-member :is(.crumbs-count-leech, .crumbs-drawer-leech, .crumbs-leechers, .td_leechers, .crumbs-down, .is-low),
+html body.crumbs-member :is(.crumbs-count-leech, .crumbs-drawer-leech, .crumbs-leechers, .td_leechers, .crumbs-down, .is-low) *,
+html body.crumbs-member #torrent_table .td_leechers {
+  color: var(--ph-red) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 8px rgba(255, 107, 107, .3);
+}
+
+html body.crumbs-member :is(.crumbs-count-snatch, .crumbs-drawer-snatch, .td_snatched, .td_snatches),
+html body.crumbs-member :is(.crumbs-count-snatch, .crumbs-drawer-snatch, .td_snatched, .td_snatches) * {
+  color: var(--ph-cyan) !important;
+  font-weight: 700 !important;
+}
+
+html body.crumbs-member .tl_free,
+html body.crumbs-member .tl_notice {
+  display: inline-block !important;
+  padding: 0 5px !important;
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  border: 0 !important;
+  font: 700 9.5px/1.6 var(--ph-mono) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .tl_free::before {
+  content: "★ ";
+}
+
+html body.crumbs-member .crumbs-token-download {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip),
+html body.crumbs-member a:is(.tag, .tags) {
+  display: inline-block !important;
+  padding: 0 6px !important;
+  background: rgba(255, 180, 84, .08) !important;
+  color: var(--ph-amber) !important;
+  border: 1px solid rgba(255, 180, 84, .38) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font: 400 10.5px/1.7 var(--ph-mono) !important;
+  letter-spacing: .02em !important;
+  text-decoration: none !important;
+  text-transform: lowercase;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip)::before,
+html body.crumbs-member a:is(.tag, .tags)::before {
+  content: "#";
+  opacity: .55;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip):hover,
+html body.crumbs-member a:is(.tag, .tags):hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags, .crumbs-release-genres) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. FORMS, BUTTONS, MESSAGES
+   -------------------------------------------------------------------------- */
+html body.crumbs-member :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="image"], [type="reset"], [type="file"], [type="range"], [type="color"]), select, textarea) {
+  padding: 5px 8px !important;
+  background: #030b06 !important;
+  color: var(--ph-green-hi) !important;
+  border: 1px solid var(--ph-line) !important;
+  border-radius: 0 !important;
+  font: 400 12px/1.4 var(--ph-mono) !important;
+  caret-color: var(--ph-green);
+}
+
+html body.crumbs-member :is(input, textarea, select):focus {
+  outline: none !important;
+  border-color: var(--ph-green) !important;
+  box-shadow: 0 0 0 1px var(--ph-green), 0 0 12px rgba(88, 255, 155, .22) !important;
+}
+
+html body.crumbs-member ::placeholder {
+  color: var(--ph-mute) !important;
+  opacity: .75 !important;
+}
+
+html body.crumbs-member :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--ph-green) !important;
+}
+
+html body.crumbs-member :is(input[type="submit"], input[type="button"], input[type="reset"]),
+html body.crumbs-member button:not(:empty, :has(svg, img)) {
+  padding: 5px 14px !important;
+  background: rgba(88, 255, 155, .07) !important;
+  color: var(--ph-green) !important;
+  border: 1px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font: 700 10.5px/1.5 var(--ph-mono) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  text-shadow: 0 0 8px rgba(88, 255, 155, .28);
+}
+
+html body.crumbs-member :is(input[type="submit"], input[type="button"], input[type="reset"]):hover,
+html body.crumbs-member button:not(:empty, :has(svg, img)):hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  box-shadow: 0 0 16px rgba(88, 255, 155, .4) !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member :is(.crumbs-card-follow-form button, .crumbs-thanks-control button.crumbs-torrent-thanks) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+  color: var(--ph-green) !important;
+}
+
+html body.crumbs-member .alertbar {
+  padding: 9px 14px !important;
+  background: rgba(255, 180, 84, .10) !important;
+  color: var(--ph-amber) !important;
+  border: 1px solid var(--ph-amber) !important;
+  border-left: 4px solid var(--ph-amber) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 18px rgba(255, 180, 84, .12) !important;
+  font: 700 12px/1.55 var(--ph-mono) !important;
+}
+
+html body.crumbs-member .alertbar a {
+  color: var(--ph-amber) !important;
+  text-decoration: underline !important;
+}
+
+html body.crumbs-member blockquote {
+  margin: 12px 0 !important;
+  padding: 10px 16px !important;
+  background: rgba(255, 180, 84, .06) !important;
+  border: 0 !important;
+  border-left: 3px solid var(--ph-amber) !important;
+  color: var(--ph-ink) !important;
+  font: 400 12.5px/1.7 var(--ph-mono) !important;
+}
+
+html body.crumbs-member blockquote::before {
+  content: "// ";
+  color: var(--ph-amber);
+}
+
+html body.crumbs-member :is(pre, code) {
+  padding: 1px 4px;
+  background: #020805 !important;
+  color: var(--ph-green-hi) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-radius: 0 !important;
+  font-family: var(--ph-mono) !important;
+  font-size: 12px !important;
+}
+
+html body.crumbs-member pre {
+  padding: 10px 12px !important;
+  overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. FORUM POSTS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member .forum_post {
+  --c: var(--ph-green);
+  margin-bottom: 10px !important;
+  background: rgba(7, 20, 12, .72) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+  border-left: 3px solid var(--c) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+html body.crumbs-member .forum_post:nth-of-type(5n+1) { --c: var(--ph-cyan); }
+html body.crumbs-member .forum_post:nth-of-type(5n+2) { --c: var(--ph-amber); }
+html body.crumbs-member .forum_post:nth-of-type(5n+3) { --c: var(--ph-green); }
+html body.crumbs-member .forum_post:nth-of-type(5n+4) { --c: var(--ph-violet); }
+html body.crumbs-member .forum_post:nth-of-type(5n) { --c: var(--ph-red); }
+
+html body.crumbs-member .forum_post table {
+  background: transparent !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+html body.crumbs-member .forum_post td.avatar {
+  width: 92px !important;
+  padding: 10px !important;
+  background: color-mix(in srgb, var(--c) 10%, #06130c) !important;
+  border-right: 1px solid var(--ph-line-soft) !important;
+  vertical-align: top !important;
+}
+
+html body.crumbs-member .forum_post td.avatar img {
+  border: 1px solid var(--ph-line) !important;
+  filter: saturate(.8) contrast(1.05);
+}
+
+html body.crumbs-member .forum_post td.body {
+  padding: 10px 14px !important;
+  background: transparent !important;
+  color: var(--ph-ink) !important;
+  border: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+}
+
+html body.crumbs-member .forum_post td.body p {
+  margin: 4px 0 0 !important;
+}
+
+html body.crumbs-member .forum_post .time {
+  color: var(--ph-mute) !important;
+  font: 400 10px/1.5 var(--ph-mono) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. STATS PANELS / HOME CARDS / TAGS DIRECTORY
+   -------------------------------------------------------------------------- */
+html body.crumbs-member .stats-panel {
+  --c: var(--ph-green);
+  background: rgba(7, 20, 12, .74) !important;
+  border: 1px solid var(--ph-line-soft) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-body.crumbs-member #torrents .crumbs-release-art .head,
-body.crumbs-member #torrents .crumbs-release-art hr { display: none !important; }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+1) { --c: var(--ph-green); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+2) { --c: var(--ph-amber); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+3) { --c: var(--ph-cyan); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+4) { --c: var(--ph-violet); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+5) { --c: var(--ph-red); }
 
-body.crumbs-member #torrents .crumbs-release-art #covers .pad { padding: 0 !important; }
-
-body.crumbs-member #torrents .crumbs-release-art img {
-  display: block !important;
-  width: 100% !important;
-  max-width: 220px !important;
-  height: auto !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: cover !important;
-  background: var(--ns-well) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 16px 34px rgb(0 0 0 / .45) !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-summary {
-  min-width: 0 !important;
-  padding-left: 24px !important;
-  border-left: 1px solid var(--ns-line) !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-summary dl {
-  display: grid !important;
-  grid-template-columns: max-content 1fr !important;
-  gap: 0 18px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-summary dt,
-body.crumbs-member #torrents .crumbs-release-summary dd {
-  margin: 0 !important;
-  padding: 9px 0 !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line-soft) !important;
-  font-size: 12.5px !important;
-  line-height: 1.35 !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-summary dt {
-  color: var(--ns-faint) !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  letter-spacing: .08em !important;
-  text-transform: uppercase !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-summary dd { overflow-wrap: anywhere !important; }
-body.crumbs-member #torrents .crumbs-release-summary a { color: var(--ns-amber) !important; }
-
-body.crumbs-member #torrents .crumbs-release-download {
-  min-width: 0 !important;
-  padding: 4px 0 0 24px !important;
-  border-left: 1px solid var(--ns-line) !important;
-}
-
-body.crumbs-member #torrents .crumbs-availability-head {
-  display: grid !important;
-  grid-template-columns: 1fr auto 1fr !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding: 4px 0 10px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-}
-
-body.crumbs-member #torrents .crumbs-availability-head strong {
-  color: var(--ns-text) !important;
-  font-size: 14px !important;
-}
-
-body.crumbs-member #torrents .crumbs-availability-stats {
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-mono) !important;
-  font-size: 10.5px !important;
-  white-space: nowrap !important;
-}
-
-body.crumbs-member #torrents .crumbs-availability-facts {
-  display: grid !important;
-  grid-template-columns: 100px minmax(0, 1fr) !important;
-  margin: 0 0 16px !important;
-}
-
-body.crumbs-member #torrents .crumbs-availability-facts dt,
-body.crumbs-member #torrents .crumbs-availability-facts dd {
-  margin: 0 !important;
-  padding: 10px 0 !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line-soft) !important;
-  font-size: 12.5px !important;
-}
-
-body.crumbs-member #torrents .crumbs-availability-facts dt {
-  color: var(--ns-faint) !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  letter-spacing: .08em !important;
-  text-transform: uppercase !important;
-}
-
-/* primary download button (old and modern release layouts) */
-
-body.crumbs-member #torrents .crumbs-download,
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-download {
-  display: block !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  padding: 15px 14px !important;
-  background: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-  border: 0 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 10px 24px rgb(255 180 84 / .16) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 15px !important;
-  font-weight: 750 !important;
-  line-height: 1.15 !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  text-transform: none !important;
-}
-
-body.crumbs-member #torrents .crumbs-download:hover,
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-download:hover {
-  background: var(--ns-amber-hi) !important;
-  color: var(--ns-amber-ink) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #torrents .crumbs-download-links {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 6px !important;
-  margin-top: 14px !important;
-}
-
-body.crumbs-member #torrents .crumbs-download-links a {
-  display: block !important;
-  padding: 9px 4px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-muted) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  text-align: center !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #torrents .crumbs-download-links a:hover {
-  background: var(--ns-panel-3) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-tools {
-  margin: 0 0 12px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-tools > summary {
-  padding: 8px 0 !important;
-  background: none !important;
-  color: var(--ns-muted) !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-}
-
-body.crumbs-member #torrents .crumbs-release-tools > summary:hover { color: var(--ns-amber-hi) !important; }
-
-/* release detail table */
-
-body.crumbs-member #torrents #torrent_details,
-body#torrents.crumbs-member .crumbs-modern-ready #torrent_details {
-  width: 100% !important;
-  margin: 0 0 16px !important;
-  background: transparent !important;
-  border: 1px solid var(--ns-line) !important;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #torrents #torrent_details tr.colhead_dark td,
-body.crumbs-member #torrents #torrent_details .colhead td,
-body#torrents.crumbs-member .crumbs-modern-ready #torrent_details tr.colhead_dark td {
-  padding: 8px 10px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-faint) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 9.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: .09em !important;
-  text-align: right !important;
-  text-transform: uppercase !important;
-}
-
-body.crumbs-member #torrents #torrent_details tr.colhead_dark td:first-child,
-body.crumbs-member #torrents #torrent_details .colhead td:first-child { text-align: left !important; }
-
-body.crumbs-member #torrents #torrent_details tr.colhead_dark td:nth-child(4),
-body.crumbs-member #torrents #torrent_details .colhead td:nth-child(4) { color: var(--ns-mint) !important; }
-body.crumbs-member #torrents #torrent_details tr.colhead_dark td:nth-child(5),
-body.crumbs-member #torrents #torrent_details .colhead td:nth-child(5) { color: var(--ns-coral) !important; }
-
-body.crumbs-member #torrents #torrent_details tr.torrent_row td,
-body#torrents.crumbs-member .crumbs-modern-ready #torrent_details tr.torrent_row td {
-  padding: 10px !important;
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line-soft) !important;
-  font-size: 12px !important;
-  vertical-align: middle !important;
-}
-
-body.crumbs-member #torrents #torrent_details tr.torrent_row:hover td { background: var(--ns-panel-2) !important; }
-
-body.crumbs-member #torrents #torrent_details tr.edition td,
-body.crumbs-member #torrents #torrent_details .group_torrent.edition td,
-body#torrents.crumbs-member .crumbs-modern-ready #torrent_details tr.edition td {
-  padding: 8px 10px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line-soft) !important;
-  font-size: 12px !important;
-}
-
-body.crumbs-member #torrents #torrent_details .edition_info,
-body.crumbs-member #torrents #torrent_details td.edition_info,
-body.crumbs-member #torrent_details .group_torrent td.edition_info {
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-amber-hi) !important;
-  border-left: 3px solid var(--ns-amber) !important;
-}
-
-body.crumbs-member #torrent_details .td_seeders,
-body.crumbs-member #torrent_details .td_seeders a { color: var(--ns-mint) !important; font-weight: 700 !important; }
-body.crumbs-member #torrent_details .td_leechers,
-body.crumbs-member #torrent_details .td_leechers a { color: var(--ns-coral) !important; font-weight: 700 !important; }
-body.crumbs-member #torrent_details .td_snatched,
-body.crumbs-member #torrent_details .td_snatched a { color: var(--ns-lilac) !important; font-weight: 700 !important; }
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-edition-download,
-body.crumbs-member #torrents .crumbs-edition-download {
-  display: inline-block !important;
+html body.crumbs-member .stats-panel .stats-head {
   padding: 6px 12px !important;
-  background: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
+  background: color-mix(in srgb, var(--c) 13%, #06130c) !important;
+  color: var(--c) !important;
   border: 0 !important;
-  border-radius: 7px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
+  border-left: 3px solid var(--c) !important;
+  font: 700 10.5px/1.5 var(--ph-mono) !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
 }
 
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-edition-download:hover,
-body.crumbs-member #torrents .crumbs-edition-download:hover {
-  background: var(--ns-amber-hi) !important;
-  color: var(--ns-amber-ink) !important;
+html body.crumbs-member .stats-panel .stats-head * {
+  color: inherit !important;
 }
 
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-edition-more > summary,
-body.crumbs-member #torrents .crumbs-edition-more > summary {
+html body.crumbs-member #crumbs-freeleech-autobrr-announcement {
+  padding: 12px 16px !important;
+  background: rgba(255, 180, 84, .07) !important;
+  border: 1px dashed rgba(255, 180, 84, .45) !important;
+}
+
+html body.crumbs-member #crumbs-tag-directory {
+  padding: 12px 14px !important;
+  background: rgba(88, 255, 155, .045) !important;
+  border: 1px solid var(--ph-line-soft) !important;
+}
+
+html body.crumbs-member #crumbs-browse-search {
+  margin-bottom: 12px !important;
+  background: none !important;
+}
+
+html body.crumbs-member .crumbs-progress-fill {
+  background: var(--ph-green) !important;
+  box-shadow: 0 0 8px rgba(88, 255, 155, .5);
+}
+
+html body.crumbs-member .crumbs-browse-view-toggle {
+  margin: 0 0 12px auto !important;
+}
+
+html body.crumbs-member #reply_box > h3,
+html body.crumbs-member #content > .thin > h3 {
   display: inline-block !important;
-  padding: 6px 10px !important;
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-muted) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 7px !important;
-  cursor: pointer !important;
-  list-style: none !important;
-}
-
-body.crumbs-member #torrents .crumbs-edition-more > summary:hover { color: var(--ns-amber-hi) !important; }
-
-/* ---------- modern release page (crumbs-modern-ready) ---------- */
-
-body#torrents.crumbs-member .crumbs-modern-ready > .header {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  grid-template-rows: auto auto !important;
-  align-items: end !important;
-  gap: 4px 18px !important;
-  padding: 4px 0 14px !important;
-  margin-bottom: 14px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready > .header h2 {
-  grid-column: 1 !important;
-  grid-row: 2 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: none !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 30px !important;
-  font-weight: 600 !important;
-  letter-spacing: -.01em !important;
-  line-height: 1.2 !important;
-  text-transform: none !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-release-meta {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  margin: 0 !important;
-  color: var(--ns-muted) !important;
-  font-size: 11.5px !important;
-  font-weight: 500 !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready > .header .linkbox {
-  grid-column: 2 !important;
-  grid-row: 1 / 3 !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-  gap: 6px !important;
-  max-width: 560px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: none !important;
-  border: 0 !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .linkbox a,
-body#torrents.crumbs-member .crumbs-modern-ready .linkbox > a,
-body#torrents.crumbs-member .crumbs-modern-ready > .header .linkbox > a,
-body#torrents.crumbs-member .crumbs-modern-ready > .header .linkbox .add_bookmark a,
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-actions-more > summary {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 0 !important;
-  padding: 6px 12px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  text-decoration: none !important;
-  text-transform: none !important;
-  white-space: nowrap !important;
-  cursor: pointer !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .linkbox a:hover,
-body#torrents.crumbs-member .crumbs-modern-ready > .header .linkbox > a:hover,
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-actions-more > summary:hover {
-  background: var(--ns-panel-3) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-actions-more { position: relative !important; }
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-actions-more > summary { list-style: none !important; }
-
-body#torrents.crumbs-member .crumbs-modern-ready :is(.crumbs-actions-menu, .crumbs-edition-menu) {
-  min-width: 168px !important;
-  padding: 6px !important;
-  background: var(--ns-panel-2) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 18px 40px rgb(0 0 0 / .5) !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready :is(.crumbs-actions-menu, .crumbs-edition-menu) a {
-  display: block !important;
-  padding: 8px 10px !important;
-  background: transparent !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-radius: 7px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-  font-weight: 500 !important;
-  text-decoration: none !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready :is(.crumbs-actions-menu, .crumbs-edition-menu) a:hover {
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-amber-hi) !important;
-  text-decoration: none !important;
-}
-
-/* release extras: description, track list, cards */
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-extras-grid {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  gap: 16px !important;
-  align-items: stretch !important;
-  margin: 14px 0 18px !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-extras-left {
-  display: grid !important;
-  align-content: start !important;
-  gap: 12px !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready :is(.torrent_description, .crumbs-extra-card) {
-  margin: 0 !important;
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 11px !important;
-  box-shadow: none !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready :is(.torrent_description > .head, .crumbs-extra-card > h4) {
-  display: block !important;
-  margin: 0 !important;
-  padding: 9px 13px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: .09em !important;
-  line-height: 1.4 !important;
+  width: auto !important;
+  margin: 16px 0 8px !important;
+  padding: 1px 9px !important;
+  background: rgba(255, 180, 84, .10) !important;
+  color: var(--ph-amber) !important;
+  border: 1px solid rgba(255, 180, 84, .4) !important;
+  font: 700 10.5px/1.7 var(--ph-mono) !important;
+  letter-spacing: .12em !important;
   text-transform: uppercase !important;
 }
 
-body#torrents.crumbs-member .crumbs-modern-ready :is(.torrent_description > .pad, .crumbs-extra-body) {
-  padding: 13px 14px !important;
-  color: var(--ns-text) !important;
-  font-size: 12.5px !important;
-  line-height: 1.65 !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table {
-  width: 100% !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-collapse: collapse !important;
-  box-shadow: none !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table tr {
-  background: transparent !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table th,
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table td {
-  padding: 6px 8px !important;
-  background: transparent !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line-soft) !important;
-  font-size: 12px !important;
-  text-align: left !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table th {
-  color: var(--ns-faint) !important;
-  font-size: 9.5px !important;
+/* --------------------------------------------------------------------------
+   10. USERNAME RANKS, TOOLTIPS, AUTOCOMPLETE, NOTIFICATIONS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member a.username {
   font-weight: 700 !important;
+  color: #9fb8ff !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member a.username:hover {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member a.username.crumbs-class-3 { color: var(--ph-green-hi) !important; }
+html body.crumbs-member a.username.crumbs-class-4 { color: #58ff9b !important; }
+html body.crumbs-member a.username.crumbs-class-5 { color: #6fe3ff !important; }
+html body.crumbs-member a.username.crumbs-class-25 { color: #7fb0ff !important; }
+html body.crumbs-member a.username.crumbs-class-29 { color: #c79bff !important; }
+html body.crumbs-member a.username.crumbs-class-28 { color: #ff9bd8 !important; }
+html body.crumbs-member a.username.crumbs-class-26 { color: #ffd479 !important; }
+html body.crumbs-member a.username.crumbs-class-27 { color: #1a0d00 !important; background: var(--ph-amber) !important; padding: 0 4px !important; }
+html body.crumbs-member a.username.crumbs-class-24 { color: #5ef0d8 !important; }
+html body.crumbs-member a.username.crumbs-class-21 { color: #ffb454 !important; }
+html body.crumbs-member a.username.crumbs-class-11 { color: #ff9a6b !important; }
+html body.crumbs-member a.username.crumbs-class-40 { color: #ff6b6b !important; }
+html body.crumbs-member a.username.crumbs-class-15 { color: #ff7ab8 !important; }
+html body.crumbs-member #nav_userinfo > a.username { color: #021208 !important; }
+
+html body .tooltipster-sidetip .tooltipster-box {
+  background: #04110a !important;
+  border: 1px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 16px rgba(88, 255, 155, .25) !important;
+}
+
+html body .tooltipster-sidetip .tooltipster-content {
+  color: var(--ph-green-hi) !important;
+  font: 400 11.5px/1.55 var(--ph-mono) !important;
+}
+
+html body .autocomplete-suggestions {
+  background: #04110a !important;
+  color: var(--ph-green-hi) !important;
+  border: 1px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 16px rgba(88, 255, 155, .22) !important;
+}
+
+html body .autocomplete-suggestions .autocomplete-selected {
+  background: var(--ph-green) !important;
+  color: #021208 !important;
+}
+
+html body .autocomplete-menu.ac-rich {
+  --ac-menu-bg: #04110a !important;
+  --ac-menu-border: var(--ph-green) !important;
+  --ac-menu-fg: var(--ph-green-hi) !important;
+  --ac-row-bg: #05150c !important;
+  --ac-row-border: var(--ph-line-soft) !important;
+  --ac-row-fg: var(--ph-ink) !important;
+  --ac-row-muted-fg: var(--ph-mute) !important;
+  --ac-row-bio-fg: var(--ph-mute) !important;
+  --ac-row-advanced-fg: var(--ph-amber) !important;
+  --ac-row-link-fg: var(--ph-green) !important;
+  --ac-row-selected-bg: var(--ph-green) !important;
+  --ac-row-selected-border: var(--ph-green) !important;
+  --ac-row-selected-fg: #021208 !important;
+  --ac-row-selected-muted-fg: #05331c !important;
+  --ac-row-selected-bio-fg: #05331c !important;
+  --ac-row-selected-advanced-fg: #021208 !important;
+  --ac-row-selected-link-fg: #021208 !important;
+  --ac-tag-bg: transparent !important;
+  --ac-tag-fg: var(--ph-amber) !important;
+  --ac-tag-border: rgba(255, 180, 84, .45) !important;
+  --ac-tag-hover-bg: var(--ph-amber) !important;
+  --ac-tag-hover-fg: #1a0d00 !important;
+  --ac-tag-selected-fg: #021208 !important;
+}
+
+html body #noty_bottomRight_layout_container .noty_bar {
+  background: #04110a !important;
+  color: var(--ph-green-hi) !important;
+  border: 1px solid var(--ph-green) !important;
+  border-left: 4px solid var(--ph-green) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 18px rgba(88, 255, 155, .25) !important;
+  font-family: var(--ph-mono) !important;
+}
+
+html body #noty_bottomRight_layout_container .noty_bar * {
+  color: var(--ph-green-hi) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. FOOTER
+   -------------------------------------------------------------------------- */
+html body.crumbs-member #footer {
+  margin: 26px 0 0 !important;
+  padding: 12px 0 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-top: 1px dashed var(--ph-line-soft) !important;
+  color: var(--ph-mute) !important;
+  text-align: center !important;
+  font: 400 10px/1.9 var(--ph-mono) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member #footer p {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ph-mute) !important;
+}
+
+html body.crumbs-member #footer .footer-stats {
+  color: var(--ph-dim) !important;
   letter-spacing: .08em !important;
-  text-transform: uppercase !important;
 }
 
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table th:last-child,
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-track-table td:last-child {
-  width: 115px !important;
-  text-align: right !important;
-  white-space: nowrap !important;
+html body.crumbs-member #footer a {
+  color: var(--ph-green) !important;
 }
 
-body#torrents.crumbs-member .crumbs-modern-ready .crumbs-description-card .crumbs-extra-body {
-  color: var(--ns-muted) !important;
-  font-style: italic !important;
-}
-
-/* release comments */
-
-body#torrents.crumbs-member .crumbs-modern-ready #comments { margin: 16px 0 10px !important; }
-body#torrents.crumbs-member .crumbs-modern-ready #reply_box > h3 { display: none !important; }
-
-body#torrents.crumbs-member .crumbs-modern-ready #reply_box > .box.pad {
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready #quickpostform { background: transparent !important; }
-
-body#torrents.crumbs-member .crumbs-modern-ready #quickpost {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: 58px !important;
-  min-height: 58px !important;
-  padding: 10px 12px !important;
-  background: var(--ns-well) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 9px !important;
-  resize: vertical !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready #quickpost:focus {
-  height: 135px !important;
-  border-color: var(--ns-amber) !important;
-  box-shadow: 0 0 0 3px rgb(255 180 84 / .14) !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready #quickpostform .preview_submit {
-  display: flex !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-  gap: 7px !important;
-  padding: 8px 0 !important;
-  text-align: right !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready #quickpostform .preview_submit :is(input[type="submit"], input[type="button"]) {
-  padding: 7px 14px !important;
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
-}
-
-body#torrents.crumbs-member .crumbs-modern-ready #quickpostform .preview_submit :is(input[type="submit"], input[type="button"]):hover {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-}
-
-/* ---------- forums & postbit ---------- */
-
-body.crumbs-member #wrapper .forum_post {
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .14) !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #wrapper .forum_post td.avatar {
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-muted) !important;
-  border-right: 1px solid var(--ns-line) !important;
-}
-
-body.crumbs-member #wrapper .forum_post td.body {
-  background: var(--ns-panel) !important;
-  color: var(--ns-text) !important;
-  font-size: 13px !important;
-  line-height: 1.65 !important;
-}
-
-body.crumbs-member .forum_index tr.rowa { background-color: var(--ns-panel-2) !important; }
-body.crumbs-member .forum_index tr.rowb { background-color: var(--ns-panel) !important; }
-body.crumbs-member .forum_index td { border-color: var(--ns-line-soft) !important; }
-
-body.crumbs-member td.avatar .crumbs-postbit-name a { color: var(--ns-text) !important; }
-body.crumbs-member td.avatar .crumbs-postbit-rank,
-body.crumbs-member td.avatar .crumbs-postbit-class { color: var(--ns-faint) !important; }
-
-body.crumbs-member .forum-post-head .crumbs-post-time { color: var(--ns-faint) !important; }
-
-body.crumbs-member input.crumbs-thread-transition-button {
-  height: 28px !important;
-  padding: 0 12px !important;
-  background: var(--ns-panel-3) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 7px !important;
-  font-family: var(--ns-sans) !important;
-  font-weight: 600 !important;
-}
-
-body.crumbs-member input.crumbs-thread-transition-button:hover,
-body.crumbs-member input.crumbs-thread-transition-button:focus-visible {
-  background: var(--ns-amber) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-ink) !important;
-}
-
-body.crumbs-member td.avatar .crumbs-postbit-stats .crumbs-up span,
-body.crumbs-member td.avatar .crumbs-postbit-stats .crumbs-up strong,
-body.crumbs-member td.avatar .crumbs-postbit-stats .crumbs-ratio.is-good strong { color: var(--ns-mint) !important; }
-
-body.crumbs-member td.avatar .crumbs-postbit-stats .crumbs-down span,
-body.crumbs-member td.avatar .crumbs-postbit-stats .crumbs-down strong,
-body.crumbs-member td.avatar .crumbs-postbit-stats .crumbs-ratio.is-low strong { color: var(--ns-coral) !important; }
-
-/* ---------- stats page, autocomplete, notifications ---------- */
-
-body.crumbs-member #wrapper .stats-panel {
-  background: var(--ns-panel) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-}
-
-body.crumbs-member #wrapper .stats-panel .stats-head {
-  padding: 8px 13px !important;
-  background: var(--ns-panel-2) !important;
-  color: var(--ns-text) !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ns-line) !important;
-  font-family: var(--ns-sans) !important;
-  font-size: 10.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: .09em !important;
-  text-transform: uppercase !important;
-}
-
-body.crumbs-member #wrapper .stats :is(.tooltip[style*="color"], [style*="green"]),
-body.crumbs-member #wrapper .stats li > span.tooltip { color: var(--ns-mint) !important; font-weight: 700 !important; }
-
-body.crumbs-member .autocomplete-menu.ac-rich {
-  --ac-menu-bg: #142036;
-  --ac-menu-border: #253653;
-  --ac-row-border: #1a2a44;
-  --ac-row-selected-bg: #1c2d49;
-  --ac-row-selected-border: #ffb454;
-  --ac-tag-bg: #1b2a44;
-  --ac-tag-border: #31476d;
-  --ac-tag-fg: #d2def0;
-}
-
-body.crumbs-member .autocomplete-suggestions {
-  background: var(--ns-panel-2) !important;
-  border-color: var(--ns-line) !important;
-  border-top-color: var(--ns-amber) !important;
-}
-
-body.crumbs-member #noty_bottomRight_layout_container .noty_buttons a:hover {
-  background: var(--ns-panel-3) !important;
-  border-color: var(--ns-amber) !important;
-  color: var(--ns-amber-hi) !important;
-}
-
-/* user class colours stay intact; only soften generic usernames */
-
-body.crumbs-member #wrapper a.username { font-weight: 650 !important; text-decoration: none !important; }
-body.crumbs-member #wrapper a.username:hover { text-decoration: underline !important; }
-
-/* ---------- public entrance & login ---------- */
-
-body.crumbs-public .crumbs-entrance {
-  background-image:
-    radial-gradient(700px 360px at 50% 18%, rgb(255 180 84 / .12), transparent 70%),
-    radial-gradient(600px 320px at 80% 90%, rgb(124 199 255 / .06), transparent 72%) !important;
-  background-attachment: fixed !important;
-}
-
-body.crumbs-public .crumbs-poem {
-  color: var(--ns-muted) !important;
-  font-family: var(--ns-serif) !important;
-  font-size: 17px !important;
-  line-height: 1.65 !important;
-}
-
-body.crumbs-public .crumbs-entrance .action-bar a {
-  color: var(--ns-amber) !important;
-  font-weight: 600 !important;
-  letter-spacing: .05em !important;
-  text-transform: uppercase !important;
-}
-
-body.crumbs-public .crumbs-entrance .action-bar a:hover { color: var(--ns-amber-hi) !important; }
-
-body.crumbs-public .auth label { color: var(--ns-muted) !important; }
-
-body.crumbs-public .auth input[type="text"],
-body.crumbs-public .auth input[type="password"] {
-  width: 210px !important;
-  height: auto !important;
-  padding: 7px 10px !important;
-  background: var(--ns-well) !important;
-  color: var(--ns-text) !important;
-  border: 1px solid var(--ns-line) !important;
-  border-radius: 8px !important;
-}
-
-body.crumbs-public .auth input[type="text"]:focus,
-body.crumbs-public .auth input[type="password"]:focus {
-  border-color: var(--ns-amber) !important;
-  box-shadow: 0 0 0 3px rgb(255 180 84 / .14) !important;
-}
-
-/* ---------- responsive ---------- */
-
-@media (max-width: 1050px) {
-  body.crumbs-member #torrents :is(.crumbs-release-top, .crumbs-modern-ready .crumbs-release-top) {
-    grid-template-columns: 190px minmax(0, 1fr) !important;
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  html body.crumbs-member #wrapper {
+    width: calc(100% - 24px) !important;
+    padding: 0 14px 18px !important;
   }
-
-  body.crumbs-member #torrents .crumbs-release-download {
-    grid-column: 1 / -1 !important;
-    padding: 14px 0 0 !important;
-    border-left: 0 !important;
-    border-top: 1px solid var(--ns-line) !important;
+  html body.crumbs-member #userinfo {
+    padding-right: 58px !important;
+    flex-basis: 300px !important;
+    justify-content: flex-end !important;
   }
-
-  body#torrents.crumbs-member .crumbs-modern-ready > .header {
-    grid-template-columns: 1fr !important;
+  html body.crumbs-member #menu > ul {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    margin-left: 0 !important;
+    padding-bottom: 2px !important;
   }
+}
 
-  body#torrents.crumbs-member .crumbs-modern-ready > .header .linkbox {
-    grid-column: 1 !important;
-    grid-row: 3 !important;
+@media (max-width: 720px) {
+  html body.crumbs-public .crumbs-entrance::before {
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+  html body.crumbs-public .crumbs-entrance::after {
+    font-size: 8px;
+    letter-spacing: .06em;
+  }
+  html body.crumbs-public .crumbs-poem {
+    font-size: 12.5px !important;
+  }
+  html body.crumbs-member #wrapper::before {
+    content: "┌─[ crumbs@wtf: ~/tracker ]─[ ● LINK UP ]─┐";
+  }
+  html body.crumbs-member #logo,
+  html body.crumbs-member #logo a {
+    width: 196px !important;
+  }
+  html body.crumbs-member #userinfo {
+    flex: 1 1 100% !important;
     justify-content: flex-start !important;
-    max-width: none !important;
+    padding-right: 0 !important;
   }
-}
-
-@media (max-width: 900px) {
-  body.crumbs-member #wrapper { width: calc(100% - 22px) !important; }
-  body.crumbs-member #userinfo_major > li > a { padding: 2px 9px !important; }
-}
-
-@media (max-width: 899px) {
-  body.crumbs-member #userinfo #userinfo_minor:hover {
-    width: 160px !important;
-    min-width: 160px !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    z-index: 9000 !important;
+  html body.crumbs-member #content h2,
+  html body.crumbs-member .crumbs-page-title {
+    font-size: 14px !important;
   }
-
-  body.crumbs-member #userinfo #userinfo_minor::before {
-    position: absolute !important;
-    top: 0 !important;
-    right: 0 !important;
-    width: 52px !important;
-    height: 52px !important;
-  }
-
-  body.crumbs-member #userinfo #userinfo_minor > li { width: 100% !important; }
-}
-
-@media (max-width: 760px) {
-  body.crumbs-member #wrapper { width: calc(100% - 18px) !important; }
-
-  body.crumbs-member #menu {
-    margin-bottom: 8px !important;
-    padding: 4px !important;
-    border-left: 0 !important;
-    border-right: 0 !important;
-    border-radius: 0 !important;
-  }
-
-  body.crumbs-member #menu > ul > li > a {
-    padding: 7px 11px !important;
-    font-size: 11.5px !important;
-  }
-
-  body.crumbs-member #searchbars > ul {
-    padding: 6px !important;
-    border-radius: 10px !important;
-  }
-
-  body.crumbs-member #content .thin > h2,
-  body.crumbs-member .crumbs-page-title { font-size: 25px !important; }
-
-  body.crumbs-member #content .filter_torrents table.layout td.label { width: 112px !important; }
-
-  body.crumbs-member #torrent_table tr.group div.group_image,
-  body.crumbs-member #torrent_table tr.group img.group_image {
-    width: 46px !important;
-    height: 46px !important;
-    margin-right: 10px !important;
-  }
-
-  body.crumbs-member #torrent_table tr.group .group_info :is(strong, strong a) { font-size: 17px !important; }
-
-  body.crumbs-member #torrent_table tr.group_torrent > td { padding: 8px 6px !important; }
-  body.crumbs-member #torrent_table tr.group_torrent > td:first-child { padding-left: 8px !important; }
-
-  body.crumbs-member #torrents :is(.crumbs-release-top, .crumbs-modern-ready .crumbs-release-top) {
-    grid-template-columns: 1fr !important;
-    gap: 14px !important;
-  }
-
-  body.crumbs-member #torrents .crumbs-release-summary,
-  body.crumbs-member #torrents .crumbs-release-download {
-    padding-left: 0 !important;
-    border-left: 0 !important;
-  }
-
-  body.crumbs-member #torrents .crumbs-release-download {
-    grid-column: 1 !important;
-    padding-top: 4px !important;
-    border-top: 0 !important;
-  }
-
-  body#torrents.crumbs-member .crumbs-modern-ready .crumbs-extras-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-}
-
-@media (max-width: 575px) {
-  /* the live Apollostage sheet turns tables into card stacks here; keep rows as rows */
-  body.crumbs-member #wrapper #torrent_table { display: table !important; border-spacing: 0 2px !important; }
-
-  body.crumbs-member #wrapper #torrent_table tr.group,
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent,
-  body.crumbs-member #wrapper #torrent_table tr.colhead {
-    display: table-row !important;
-    position: static !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-  }
-
-  body.crumbs-member #wrapper #torrent_table td {
-    display: table-cell !important;
-    position: static !important;
-    float: none !important;
-    width: auto !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-
-  body.crumbs-member #wrapper #torrent_table td::before,
-  body.crumbs-member #wrapper #torrent_table td::after {
-    content: none !important;
+  html body.crumbs-member #extra1,
+  html body.crumbs-member #extra4,
+  html body.crumbs-member #extra5 {
     display: none !important;
   }
-
-  body.crumbs-member #wrapper #torrent_table tr.colhead > td.m_th_left {
-    visibility: visible !important;
-    padding-left: 6px !important;
-  }
-
-  /* Time and Files columns are hidden in all three row types so columns stay aligned */
-  body.crumbs-member #wrapper #torrent_table tr.colhead > td:nth-child(4),
-  body.crumbs-member #wrapper #torrent_table tr.colhead > td:nth-child(5),
-  body.crumbs-member #wrapper #torrent_table tr.group > td:nth-child(4),
-  body.crumbs-member #wrapper #torrent_table tr.group > td:nth-child(5),
-  body.crumbs-member #wrapper #torrent_table td.td_time,
-  body.crumbs-member #wrapper #torrent_table td.td_filecount {
-    display: none !important;
-  }
-
-  body.crumbs-member #wrapper #torrent_table tr.group > td { padding: 8px 5px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group > td.td_collapse { width: 20px !important; min-width: 20px !important; max-width: 20px !important; padding-left: 4px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.colhead > td.sign { width: 34px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group .group_image img { width: 44px !important; height: 44px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group div.group_image { width: 44px !important; height: 44px !important; margin: 0 10px 2px 4px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group .group_info > a,
-  body.crumbs-member #wrapper #torrent_table tr.group .group_info strong a { font-size: 15px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group > :is(td.td_size, td.td_snatched, td.td_seeders, td.td_leechers),
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > :is(td.number_column, td.td_size) { font-size: 10px !important; }
-
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > td { padding: 7px 5px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) > td.td_info { padding-left: 12px !important; white-space: normal !important; }
-  body.crumbs-member #wrapper #torrent_table .torrent_links_block { font-size: 9px !important; }
-  body.crumbs-member #wrapper #torrent_table .torrent_links_block a { font-size: 9px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent:not(.edition) td.td_info > a { font-size: 11px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent.edition > td,
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent > td.edition_info { padding: 6px 6px 6px 30px !important; font-size: 9.5px !important; }
-  body.crumbs-member #wrapper #torrent_table tr.group_torrent.edition .edition_info a.edition_toggle { left: 8px !important; }
-
-  body.crumbs-member #content .filter_torrents table.layout td.label { display: block !important; width: auto !important; padding: 6px 5px 0 !important; text-align: left !important; white-space: normal !important; }
-  body.crumbs-member #content .filter_torrents table.layout td { display: block !important; width: auto !important; }
-  body.crumbs-member #content .filter_torrents td.nobr { white-space: normal !important; }
-  body.crumbs-member #content .filter_torrents input[type="text"],
-  body.crumbs-member #content .filter_torrents input[type="search"] { width: 100% !important; }
-  body.crumbs-member #content .filter_torrents table.layout td.ft_ripspecifics select {
-    display: inline-block !important;
-    width: auto !important;
+  html body.crumbs-member table.torrent_table {
+    display: block !important;
+    width: 100% !important;
     max-width: 100% !important;
-    margin: 2px 4px 2px 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body.crumbs-member table.torrent_table td,
+  html body.crumbs-member table.torrent_table th {
+    white-space: nowrap !important;
+  }
+  html body.crumbs-member table.torrent_table .group_info {
+    min-width: 220px !important;
+    white-space: normal !important;
+  }
+  html body.crumbs-member #torrents .crumbs-release-top {
+    grid-template-columns: 1fr !important;
+  }
+  html body.crumbs-member #torrents .crumbs-release-summary,
+  html body.crumbs-member #torrents .crumbs-release-download {
+    border-left: 0 !important;
+    padding-left: 0 !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.crumbs-member #wrapper *,
-  body.crumbs-public * { transition: none !important; }
+  html body.crumbs-member *,
+  html body.crumbs-public * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html body.crumbs-public .crumbs-poem p:last-child::after {
+    opacity: 1 !important;
+  }
 }
+
+
+
