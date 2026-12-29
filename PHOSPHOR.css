@@ -1367,7 +1367,7 @@ html body.crumbs-member .crumbs-release-art .head {
 
 html body.crumbs-member .crumbs-release-art img {
   border: 1px solid var(--ph-line) !important;
-  filter: saturate(.85) contrast(1.05);
+  filter: none !important;
 }
 
 html body.crumbs-member .crumbs-release .crumbs-release-meta {
@@ -1783,7 +1783,7 @@ html body.crumbs-member .forum_post td.avatar {
 
 html body.crumbs-member .forum_post td.avatar img {
   border: 1px solid var(--ph-line) !important;
-  filter: saturate(.8) contrast(1.05);
+  filter: none !important;
 }
 
 html body.crumbs-member .forum_post td.body {
