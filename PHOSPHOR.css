@@ -569,7 +569,7 @@ html body.crumbs-member #userinfo {
   min-width: 0 !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 0 62px 0 0 !important;
+  padding: 0 50px 0 0 !important;
   background: none !important;
   font-family: var(--ph-mono) !important;
   font-size: 11px !important;
@@ -764,13 +764,18 @@ html body.crumbs-member #userinfo_username:hover #nav_logout a:hover {
   text-shadow: none !important;
 }
 
-/* Drop-down "more" trigger (stock 52px geometry) */
+/* Drop-down "more" trigger: 40px box, same height as the avatar */
 html body.crumbs-member #userinfo #userinfo_minor {
   position: absolute !important;
-  top: 0 !important;
+  top: 5px !important;
   right: 0 !important;
-  width: 52px !important;
-  height: 52px !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 0 !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  min-height: 0 !important;
+  max-height: 40px !important;
 }
 
 html body.crumbs-member #userinfo #userinfo_minor,
@@ -782,12 +787,12 @@ html body.crumbs-member #userinfo #userinfo_minor::before {
 html body.crumbs-member #userinfo #userinfo_minor::before {
   content: "" !important;
   display: block !important;
-  flex: 0 0 50px !important;
-  width: 50px !important;
-  height: 50px !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
   box-sizing: border-box !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2358ff9b' stroke-width='2.6'%3E%3Cpath d='M5 8l7 7 7-7'/%3E%3C/svg%3E") !important;
-  background-size: 22px !important;
+  background-size: 18px !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   filter: drop-shadow(0 0 4px rgba(88, 255, 155, .5)) !important;
@@ -833,6 +838,7 @@ html body.crumbs-member #userinfo #userinfo_minor:hover > li:first-of-type {
 }
 
 html body.crumbs-member #userinfo #userinfo_minor a {
+  display: none !important;
   color: var(--ph-amber) !important;
   font: 400 10px/1 var(--ph-mono) !important;
   letter-spacing: .06em !important;
@@ -2149,7 +2155,7 @@ html body.crumbs-member #footer a {
     padding: 0 14px 18px !important;
   }
   html body.crumbs-member #userinfo {
-    padding-right: 58px !important;
+    padding-right: 46px !important;
     flex-basis: 300px !important;
     justify-content: flex-end !important;
   }
