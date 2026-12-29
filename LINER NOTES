@@ -1,0 +1,1915 @@
+@charset "UTF-8";
+/* ==========================================================================
+   CRUMBS.WTF — "LINER NOTES"
+   A warm record-sleeve / print-editorial theme for the Crumbs Gazelle tracker.
+   Cream stock, ink rules, hard offset shadows, serif italic titles, spot
+   colours (vermilion / cobalt / mustard / bottle-green) on flat chips.
+   Covers body.crumbs-public (entrance + login) and body.crumbs-member.
+   Single-file custom stylesheet; imports the stock base first.
+   ========================================================================== */
+@import url("https://crumbs.wtf/static/styles/crumbs/style.css");
+
+:root {
+  color-scheme: light !important;
+  --ln-paper: #f1e6cf;
+  --ln-sheet: #fbf4e4;
+  --ln-white: #fffdf6;
+  --ln-ink: #1a1611;
+  --ln-ink-2: #4a4138;
+  --ln-ink-3: #7a6f60;
+  --ln-line: rgba(26, 22, 17, .38);
+  --ln-line-soft: rgba(26, 22, 17, .16);
+  --ln-red: #d6402a;
+  --ln-blue: #2748b8;
+  --ln-gold: #e6b33c;
+  --ln-teal: #0e6f5f;
+  --ln-rose: #d98b8b;
+  --ln-sky: #b8c7f0;
+  --ln-up: #0b6b4f;
+  --ln-down: #b3261e;
+  --ln-snatch: #2046a8;
+  --ln-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --ln-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ln-mono: "Courier New", Courier, monospace;
+  --crumbs-link: #1a1611;
+}
+
+/* --------------------------------------------------------------------------
+   1. PAGE STOCK
+   -------------------------------------------------------------------------- */
+html {
+  background-color: var(--ln-paper) !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 22, 17, .035) 0 1px, transparent 1px 4px),
+    radial-gradient(110% 80% at 12% 0%, rgba(255, 253, 246, .85) 0%, transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(214, 64, 42, .10) 0%, transparent 55%) !important;
+  background-attachment: fixed !important;
+}
+
+html body.crumbs-member,
+html body.crumbs-public {
+  --crumbs-link: var(--ln-ink) !important;
+  background: transparent !important;
+  color: var(--ln-ink) !important;
+  font-family: var(--ln-sans) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html body.crumbs-member ::selection,
+html body.crumbs-public ::selection {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member a,
+html body.crumbs-public a {
+  color: var(--ln-ink);
+  text-decoration: none;
+}
+
+html body.crumbs-member a:hover,
+html body.crumbs-public a:hover {
+  color: var(--ln-red);
+}
+
+html body.crumbs-member :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+html body.crumbs-public :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ln-blue) !important;
+  outline-offset: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. PUBLIC GATE — ENTRANCE POSTER (record sleeve + vinyl)
+   -------------------------------------------------------------------------- */
+html body.crumbs-public #maincontent {
+  min-height: 100vh !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html body.crumbs-public #logo {
+  height: auto !important;
+  margin: 0 auto !important;
+  width: min(620px, 84vw) !important;
+  text-align: center !important;
+}
+
+html body.crumbs-public #logo a.crumbs-brand {
+  display: block !important;
+  width: 100% !important;
+  line-height: 0 !important;
+  background: none !important;
+}
+
+html body.crumbs-public #logo .crumbs-wordmark {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  filter: invert(1) hue-rotate(205deg) saturate(1.55) contrast(1.05) !important;
+  mix-blend-mode: normal !important;
+}
+
+html body.crumbs-public .crumbs-entrance {
+  position: relative !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 74px 24px 48px !important;
+  background: transparent !important;
+}
+
+/* Masthead strip across the top of the sleeve */
+html body.crumbs-public .crumbs-entrance::after {
+  content: "CRUMBS ARCHIVE   ·   LONG PLAY   ·   33⅓ RPM   ·   STEREO   ·   EVERY RECORD HAS A STORY";
+  position: absolute;
+  z-index: 0;
+  top: 22px;
+  left: 28px;
+  right: 28px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--ln-ink);
+  color: rgba(26, 22, 17, .62);
+  font: 700 10px/1.4 var(--ln-sans);
+  letter-spacing: .28em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The vinyl disc peeking out on the right */
+html body.crumbs-public .crumbs-entrance::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: max(-300px, calc(50% - 870px));
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  transform: translateY(-50%) rotate(-12deg);
+  background:
+    radial-gradient(circle at 50% 50%, var(--ln-paper) 0 1.5%, transparent 1.7%),
+    radial-gradient(circle at 50% 50%, var(--ln-gold) 0 13%, var(--ln-red) 13% 19.5%, #191511 19.5% 20.6%, transparent 20.8%),
+    repeating-radial-gradient(circle at 50% 50%, #14110e 0 2px, #27211a 2px 4px);
+  box-shadow: 14px 18px 0 rgba(26, 22, 17, .14), inset 0 0 0 2px #0c0a08;
+}
+
+html body.crumbs-public .crumbs-entrance #logo,
+html body.crumbs-public .crumbs-entrance .main {
+  position: relative;
+  z-index: 1;
+}
+
+html body.crumbs-public .crumbs-entrance #logo {
+  width: min(660px, 84vw) !important;
+  margin: 0 auto 22px !important;
+}
+
+html body.crumbs-public .crumbs-entrance .main {
+  width: 100% !important;
+  max-width: 660px !important;
+  padding: 0 12px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+html body.crumbs-public .crumbs-poem {
+  margin: 0 auto !important;
+  max-width: 600px;
+  color: var(--ln-ink) !important;
+  font: italic 400 19px/1.72 var(--ln-serif) !important;
+  letter-spacing: .005em;
+  text-align: center !important;
+}
+
+html body.crumbs-public .crumbs-poem p {
+  margin: 0 0 2px !important;
+}
+
+html body.crumbs-public .crumbs-poem p:last-child::after {
+  content: " ■";
+  color: var(--ln-red);
+  font-style: normal;
+  font-size: .58em;
+  vertical-align: .18em;
+}
+
+html body.crumbs-public .crumbs-entrance .actions {
+  margin-top: 30px;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar {
+  display: inline-flex !important;
+  gap: 0 !important;
+  margin: 0 auto !important;
+  width: auto !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a {
+  display: inline-block !important;
+  padding: 11px 36px 10px !important;
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+  border: 2px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 var(--ln-ink) !important;
+  font: 700 13px/1.3 var(--ln-sans) !important;
+  letter-spacing: .22em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a::after {
+  content: " →";
+  letter-spacing: 0;
+}
+
+html body.crumbs-public .crumbs-entrance .action-bar a:hover {
+  background: var(--ln-ink) !important;
+  color: var(--ln-gold) !important;
+  box-shadow: 5px 5px 0 var(--ln-red) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. PUBLIC GATE — LOGIN CARD
+   -------------------------------------------------------------------------- */
+html body.crumbs-public > #maincontent > #logo {
+  width: min(520px, 82vw) !important;
+  margin: 54px auto 26px !important;
+}
+
+html body.crumbs-public .auth {
+  box-sizing: border-box !important;
+  width: min(460px, 92vw) !important;
+  margin: 0 auto 48px !important;
+  padding: 24px 28px 22px !important;
+  background: var(--ln-sheet) !important;
+  border: 2px solid var(--ln-ink) !important;
+  border-top: 8px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 9px 9px 0 var(--ln-ink) !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+}
+
+/* The base sheet paints every <form> dark (#181d1d); keep paper clean. */
+html body.crumbs-public form,
+html body.crumbs-member form {
+  background: transparent !important;
+}
+
+html body.crumbs-public .auth::before {
+  content: "MEMBERSHIP CARD  ·  KEEP THIS CARD IN YOUR WALLET";
+  display: block;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed var(--ln-ink);
+  color: var(--ln-ink-2);
+  font: 700 9.5px/1.4 var(--ln-sans);
+  letter-spacing: .16em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html body.crumbs-public .auth-form > div {
+  margin: 0 0 10px !important;
+}
+
+html body.crumbs-public .auth-form label {
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 3px !important;
+  color: var(--ln-ink) !important;
+  font: 700 10px/1.4 var(--ln-sans) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+}
+
+html body.crumbs-public .auth-form input[type="text"],
+html body.crumbs-public .auth-form input[type="password"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  background: var(--ln-white) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 2px 2px 0 rgba(26, 22, 17, .07) !important;
+  font: 400 13px/1.4 var(--ln-sans) !important;
+}
+
+html body.crumbs-public .auth-form input:focus {
+  outline: none !important;
+  border-color: var(--ln-blue) !important;
+  box-shadow: 3px 3px 0 var(--ln-blue) !important;
+}
+
+html body.crumbs-public .auth-form input::placeholder {
+  color: var(--ln-ink-3) !important;
+  font-style: italic !important;
+  opacity: 1 !important;
+}
+
+html body.crumbs-public .auth-form input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  accent-color: var(--ln-red) !important;
+  vertical-align: -2px;
+}
+
+html body.crumbs-public #password-toggle {
+  display: inline-block;
+  width: 22px;
+  margin-left: 2px;
+  cursor: pointer;
+  vertical-align: -3px;
+}
+
+html body.crumbs-public #login-buttons {
+  margin-top: 14px !important;
+  text-align: center !important;
+}
+
+html body.crumbs-public #login-buttons > div {
+  margin: 0 0 6px !important;
+}
+
+html body.crumbs-public input[type="submit"].submit,
+html body.crumbs-public .auth-form input[type="submit"] {
+  padding: 9px 34px !important;
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+  border: 2px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--ln-ink) !important;
+  font: 700 12px/1.3 var(--ln-sans) !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+
+html body.crumbs-public input[type="submit"].submit:hover,
+html body.crumbs-public .auth-form input[type="submit"]:hover {
+  background: var(--ln-ink) !important;
+  color: var(--ln-gold) !important;
+  box-shadow: 4px 4px 0 var(--ln-red) !important;
+}
+
+html body.crumbs-public .auth-form > a,
+html body.crumbs-public #login-buttons a {
+  display: inline-block !important;
+  margin: 2px 0 0 !important;
+  color: var(--ln-ink-2) !important;
+  font: 700 10px/1.5 var(--ln-sans) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html body.crumbs-public .auth-form > a:hover,
+html body.crumbs-public #login-buttons a:hover {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  text-decoration: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. MEMBER CHROME — MASTHEAD, USER CARD, MENU, SEARCH
+   -------------------------------------------------------------------------- */
+html body.crumbs-member #wrapper {
+  box-sizing: border-box !important;
+  width: min(1200px, calc(100% - 48px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 0 26px !important;
+  background: transparent !important;
+}
+
+html body.crumbs-member #header {
+  opacity: 1 !important;
+  position: relative !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 18px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 22px !important;
+  padding: 16px 22px 0 !important;
+  background: var(--ln-sheet) !important;
+  border: 2px solid var(--ln-ink) !important;
+  border-top: 10px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 rgba(26, 22, 17, .92) !important;
+}
+
+html body.crumbs-member #logo {
+  position: static !important;
+  order: 0 !important;
+  flex: 0 0 auto !important;
+  width: 256px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+html body.crumbs-member #logo a {
+  display: block !important;
+  width: 256px !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  text-indent: 0 !important;
+}
+
+html body.crumbs-member #logo .crumbs-wordmark {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  mix-blend-mode: normal !important;
+  filter: invert(1) hue-rotate(205deg) saturate(1.55) contrast(1.05) !important;
+}
+
+/* User card */
+html body.crumbs-member #userinfo {
+  position: relative !important;
+  order: 1 !important;
+  flex: 1 1 460px !important;
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px 10px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 62px 8px 0 !important;
+  background: none !important;
+  font-family: var(--ln-sans) !important;
+  text-align: right !important;
+}
+
+html body.crumbs-member #userinfo > ul:not(#userinfo_minor) {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  position: static !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: none !important;
+  font-size: 11px !important;
+}
+
+html body.crumbs-member #userinfo > ul > li {
+  display: inline-flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  right: auto !important;
+  top: auto !important;
+}
+
+html body.crumbs-member #userinfo_major { order: 2 !important; flex-basis: auto !important; width: auto !important; left: auto !important; right: auto !important; top: auto !important; }
+html body.crumbs-member #userinfo_stats { order: 3 !important; flex-basis: auto !important; width: auto !important; left: auto !important; right: auto !important; top: auto !important; }
+html body.crumbs-member #userinfo_username { order: 1 !important; flex-basis: 100% !important; justify-content: flex-end !important; }
+html body.crumbs-member #userinfo_username > #nav_userinfo { order: 1 !important; }
+
+html body.crumbs-member #userinfo_major > li > a {
+  display: inline-block !important;
+  padding: 2px 8px !important;
+  background: var(--ln-white) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  font: 700 9.5px/1.6 var(--ln-sans) !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #userinfo_major > li > a:hover {
+  background: var(--ln-blue) !important;
+  color: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member #userinfo_stats > li {
+  padding: 2px 8px !important;
+  color: var(--ln-sheet) !important;
+  font: 700 9.5px/1.6 var(--ln-sans) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member #userinfo_stats > li a,
+html body.crumbs-member #userinfo_stats > li .stat,
+html body.crumbs-member #userinfo_stats > li span {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+html body.crumbs-member #userinfo_stats > #stats_seeding { background: var(--ln-teal) !important; }
+html body.crumbs-member #userinfo_stats > #stats_leeching { background: var(--ln-red) !important; }
+html body.crumbs-member #userinfo_stats > #stats_ratio { background: var(--ln-gold) !important; color: var(--ln-ink) !important; }
+
+html body.crumbs-member #userinfo_username {
+  gap: 0 !important;
+  border: 0 !important;
+  position: relative !important;
+}
+
+html body.crumbs-member #userinfo_username > li > a {
+  display: inline-block !important;
+  padding: 2px 10px !important;
+  color: var(--ln-ink) !important;
+  font: 700 9.5px/1.6 var(--ln-sans) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_useredit,
+html body.crumbs-member #userinfo_username:hover #nav_logout {
+  background: var(--ln-ink) !important;
+  border-top: 1px solid rgba(251, 244, 228, .35) !important;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_useredit a,
+html body.crumbs-member #userinfo_username:hover #nav_logout a {
+  color: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member #userinfo_username:hover #nav_useredit a:hover,
+html body.crumbs-member #userinfo_username:hover #nav_logout a:hover {
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member #userinfo_username > #nav_userinfo {
+  border: 0 !important;
+}
+
+html body.crumbs-member #userinfo_username > #nav_userinfo > a.username,
+html body.crumbs-member #nav_userinfo > a.username {
+  padding: 3px 12px 2px !important;
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  font: italic 700 16px/1.35 var(--ln-serif) !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+}
+
+html body.crumbs-member #userinfo_username > li > a:hover {
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+}
+
+/* Drop-down "more" panel (kept at the stock 50px trigger geometry) */
+html body.crumbs-member #userinfo #userinfo_minor {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 52px !important;
+  height: 52px !important;
+}
+html body.crumbs-member #userinfo #userinfo_minor,
+html body.crumbs-member #userinfo #userinfo_minor::before {
+  background-color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf4e4' stroke-width='3.4' stroke-linecap='square'%3E%3Cpath d='M4 7l8 8 8-8'/%3E%3C/svg%3E") !important;
+  background-size: 22px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor:hover,
+html body.crumbs-member #userinfo #userinfo_minor:hover::before {
+  background-color: var(--ln-red) !important;
+}
+
+html body.crumbs-member #userinfo_minor:hover > li {
+  background: var(--ln-sheet) !important;
+  border-left: 1.5px solid var(--ln-ink) !important;
+  border-right: 1.5px solid var(--ln-ink) !important;
+}
+
+html body.crumbs-member #userinfo_minor:hover > li:last-child {
+  border-bottom: 1.5px solid var(--ln-ink) !important;
+}
+
+html body.crumbs-member #userinfo_minor a {
+  color: var(--ln-ink) !important;
+  font: 700 10px/1.8 var(--ln-sans) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member #userinfo_minor:hover a:hover {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+}
+
+/* Menu — tabs with a spot-colour cap */
+html body.crumbs-member #menu {
+  position: static !important;
+  order: 2 !important;
+  flex: 1 1 100% !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 6px -22px 0 !important;
+  padding: 0 !important;
+  background: var(--ln-paper) !important;
+  border: 0 !important;
+  border-top: 2px solid var(--ln-ink) !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+html body.crumbs-member #menu > ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  list-style: none !important;
+  background: none !important;
+}
+
+html body.crumbs-member #menu > ul > li {
+  position: relative !important;
+  float: none !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 4px solid var(--mc, var(--ln-ink)) !important;
+  border-right: 1px solid var(--ln-line-soft) !important;
+  text-align: center !important;
+}
+
+html body.crumbs-member #menu > ul > li:first-child { border-left: 1px solid var(--ln-line-soft) !important; }
+
+html body.crumbs-member #menu > ul > li:nth-child(8n+1) { --mc: var(--ln-red); --mt: var(--ln-sheet); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+2) { --mc: var(--ln-blue); --mt: var(--ln-sheet); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+3) { --mc: var(--ln-gold); --mt: var(--ln-ink); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+4) { --mc: var(--ln-teal); --mt: var(--ln-sheet); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+5) { --mc: var(--ln-rose); --mt: var(--ln-ink); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+6) { --mc: var(--ln-ink); --mt: var(--ln-sheet); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+7) { --mc: var(--ln-red); --mt: var(--ln-sheet); }
+html body.crumbs-member #menu > ul > li:nth-child(8n+8) { --mc: var(--ln-blue); --mt: var(--ln-sheet); }
+
+html body.crumbs-member #menu > ul > li > a {
+  display: block !important;
+  padding: 9px 14px 8px !important;
+  background: none !important;
+  color: var(--ln-ink) !important;
+  font: 700 11px/1.4 var(--ln-sans) !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member #menu > ul > li:hover {
+  background: var(--mc) !important;
+}
+
+html body.crumbs-member #menu > ul > li:hover > a {
+  color: var(--mt) !important;
+}
+
+html body.crumbs-member #menu > ul > li.active {
+  background: var(--ln-ink) !important;
+  border-top-color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member #menu > ul > li.active > a {
+  color: var(--ln-gold) !important;
+  font-style: italic !important;
+}
+
+html body.crumbs-member #menu .crumbs-browse-options {
+  background: var(--ln-gold) !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--ln-ink) !important;
+}
+
+html body.crumbs-member #menu .crumbs-browse-options a {
+  color: var(--ln-ink) !important;
+  font: 700 10px/1.6 var(--ln-sans) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member #menu .crumbs-browse-options a:hover {
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member #menu summary {
+  color: var(--ln-ink) !important;
+}
+
+/* Search strip inside the masthead */
+html body.crumbs-member #searchbars {
+  position: static !important;
+  order: 3 !important;
+  flex: 1 1 100% !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 -22px !important;
+  padding: 10px 22px 12px !important;
+  background: var(--ln-sheet) !important;
+  border-top: 2px solid var(--ln-ink) !important;
+}
+
+html body.crumbs-member #searchbars ul,
+html body.crumbs-member #searchbars > ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+html body.crumbs-member #searchbars li {
+  position: static !important;
+  flex: 1 1 220px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body.crumbs-member #searchbars form,
+html body.crumbs-member #searchbars .search_form {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+html body.crumbs-member #searchbars input[type="text"],
+html body.crumbs-member #searchbars input[type="search"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 32px !important;
+  padding: 5px 10px !important;
+  background: var(--ln-white) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  font: 400 12px/1.4 var(--ln-sans) !important;
+}
+
+html body.crumbs-member #searchbars input::placeholder {
+  color: var(--ln-ink-3) !important;
+  font-style: italic !important;
+  opacity: 1 !important;
+}
+
+html body.crumbs-member #searchbars input:focus {
+  outline: none !important;
+  border-color: var(--ln-blue) !important;
+  box-shadow: 2px 2px 0 var(--ln-blue) !important;
+}
+
+/* Content shell */
+html body.crumbs-member #content {
+  background: transparent !important;
+  padding: 0 !important;
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member #content h2,
+html body.crumbs-member .crumbs-page-title {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 2px 0 10px !important;
+  padding: 0 0 3px !important;
+  background: none !important;
+  color: var(--ln-ink) !important;
+  border: 0 !important;
+  border-bottom: 4px solid var(--ln-red) !important;
+  font: italic 700 29px/1.15 var(--ln-serif) !important;
+  letter-spacing: -.01em !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member #content h2 * {
+  color: inherit !important;
+  font: inherit !important;
+}
+
+html body.crumbs-member #content :is(h3, h4, h5) {
+  color: var(--ln-ink) !important;
+  font-family: var(--ln-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-section-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  margin: 20px 0 10px !important;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ln-ink) !important;
+  border: 0 !important;
+  border-top: 2px solid var(--ln-ink) !important;
+  font: 700 12px/1.5 var(--ln-sans) !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-section-heading::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  background: var(--ln-red);
+}
+
+/* Linkbox + breadcrumbs — paper chips with hard shadows */
+html body.crumbs-member .linkbox {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  font-size: 11px !important;
+}
+
+html body.crumbs-member .linkbox > a,
+html body.crumbs-member .linkbox > span,
+html body.crumbs-member .linkbox > strong,
+html body.crumbs-member .linkbox .brackets {
+  display: inline-block !important;
+  padding: 3px 10px !important;
+  background: var(--ln-sheet) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 var(--ln-ink) !important;
+  font: 700 10px/1.5 var(--ln-sans) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member .linkbox > a:hover,
+html body.crumbs-member .linkbox > a:focus-visible {
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+  box-shadow: 2px 2px 0 var(--ln-ink) !important;
+}
+
+html body.crumbs-member .breadcrumbs,
+html body.crumbs-member .linkbox .breadcrumbs {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: auto !important;
+  margin: 0 0 10px auto !important;
+  padding: 3px 10px !important;
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font: 700 10px/1.6 var(--ln-sans) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .breadcrumbs a {
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ln-gold) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html body.crumbs-member .breadcrumbs a:hover {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member .linkbox .breadcrumbs a {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. BOXES, TABLES, CARDS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member .box,
+html body.crumbs-member .crumbs-extra-card,
+html body.crumbs-member .torrent_description,
+html body.crumbs-member table.layout,
+html body.crumbs-member table.border,
+html body.crumbs-member table.collage_table,
+html body.crumbs-member #torrent_details,
+html body.crumbs-member #discog_table,
+html body.crumbs-member .pad.box,
+html body.crumbs-member .box.pad {
+  --c: var(--ln-red);
+  --ht: var(--ln-sheet);
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(26, 22, 17, .16) !important;
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+1) { --c: var(--ln-red); --ht: var(--ln-sheet); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+2) { --c: var(--ln-blue); --ht: var(--ln-sheet); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+3) { --c: var(--ln-gold); --ht: var(--ln-ink); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+4) { --c: var(--ln-teal); --ht: var(--ln-sheet); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n+5) { --c: var(--ln-rose); --ht: var(--ln-ink); }
+html body.crumbs-member :is(.box, .crumbs-extra-card):nth-of-type(6n) { --c: var(--ln-ink); --ht: var(--ln-sheet); }
+
+html body.crumbs-member #wrapper .head,
+html body.crumbs-member .box > .head,
+html body.crumbs-member .crumbs-extra-card > .head,
+html body.crumbs-member .crumbs-extra-card > h4,
+html body.crumbs-member .torrent_description > .head,
+html body.crumbs-member .artist-discog-section-header,
+html body.crumbs-member .crumbs-card-header {
+  padding: 6px 12px !important;
+  background: var(--c, var(--ln-red)) !important;
+  color: var(--ht, var(--ln-sheet)) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font: 700 11px/1.5 var(--ln-sans) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .head :is(a, strong, span, h3, h4),
+html body.crumbs-member .colhead :is(a, strong, span) {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+html body.crumbs-member .box .pad,
+html body.crumbs-member .box .body,
+html body.crumbs-member .torrent_description .body,
+html body.crumbs-member .torrent_description .pad {
+  padding: 12px 14px !important;
+  background: transparent !important;
+}
+
+/* Tables */
+html body.crumbs-member #content table {
+  background: transparent !important;
+}
+
+html body.crumbs-member table.torrent_table {
+  border: 1.5px solid var(--ln-ink) !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  background: var(--ln-sheet) !important;
+  box-shadow: 6px 6px 0 rgba(26, 22, 17, .15) !important;
+}
+
+html body.crumbs-member .torrent_table td,
+html body.crumbs-member .torrent_table th {
+  padding: 8px 10px !important;
+  border-bottom: 1px solid var(--ln-line-soft) !important;
+  color: var(--ln-ink);
+  vertical-align: middle;
+}
+
+html body.crumbs-member :is(.colhead, .colhead_dark) {
+  background: var(--ln-ink) !important;
+  outline: 0 !important;
+}
+
+html body.crumbs-member :is(.colhead, .colhead_dark) > td {
+  padding: 8px 10px !important;
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  border-color: var(--ln-ink) !important;
+  font: 700 9.5px/1.5 var(--ln-sans) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member :is(.colhead, .colhead_dark) > td :is(a, span, strong) {
+  color: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member .rowa,
+html body.crumbs-member .rowb,
+html body.crumbs-member table.layout tr,
+html body.crumbs-member table.border tr,
+html body.crumbs-member #torrent_details tr,
+html body.crumbs-member .forum_index tr,
+html body.crumbs-member .collage_table tr {
+  background: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member .rowb,
+html body.crumbs-member table.layout tr:nth-child(even),
+html body.crumbs-member .forum_index tr.rowb {
+  background: color-mix(in srgb, var(--ln-gold) 16%, var(--ln-sheet)) !important;
+}
+
+html body.crumbs-member .rowa > td,
+html body.crumbs-member .rowb > td {
+  background: transparent !important;
+}
+
+html body.crumbs-member .torrent_table tr.group,
+html body.crumbs-member #discog_table tr.group {
+  --g: var(--ln-red);
+  --gt: var(--ln-sheet);
+  background: color-mix(in srgb, var(--g) 20%, var(--ln-sheet)) !important;
+}
+
+html body.crumbs-member .torrent_table .group_torrent,
+html body.crumbs-member .torrent_table tr.group_torrent,
+html body.crumbs-member .torrent_table tr.group ~ tr.group_torrent.edition {
+  background: var(--ln-sheet) !important;
+}
+
+html body.crumbs-member .torrent_table tr.group ~ tr.group_torrent.edition {
+  background: color-mix(in srgb, var(--ln-gold) 13%, var(--ln-sheet)) !important;
+}
+
+html body.crumbs-member .group_torrent .edition_info a,
+html body.crumbs-member .group_torrent .edition_info a:first-child {
+  position: static !important;
+  display: inline !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  text-align: left !important;
+}
+
+html body.crumbs-member .group_torrent .edition_info {
+  padding-left: 10px !important;
+}
+
+html body.crumbs-member .group_info {
+  word-break: normal !important;
+  overflow-wrap: anywhere;
+}
+
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+2 of .group) { --g: var(--ln-blue); --gt: var(--ln-sheet); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+3 of .group) { --g: var(--ln-gold); --gt: var(--ln-ink); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+4 of .group) { --g: var(--ln-teal); --gt: var(--ln-sheet); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+5 of .group) { --g: var(--ln-rose); --gt: var(--ln-ink); }
+html body.crumbs-member :is(.torrent_table, #discog_table) tr.group:nth-of-type(6n+6 of .group) { --g: var(--ln-ink); --gt: var(--ln-sheet); }
+
+html body.crumbs-member .torrent_table tr.group > td:first-child {
+  box-shadow: inset 7px 0 0 var(--g) !important;
+}
+
+html body.crumbs-member .torrent_table tr.group:hover,
+html body.crumbs-member .torrent_table tr.group_torrent:hover,
+html body.crumbs-member .torrent_table tr.rowa:hover,
+html body.crumbs-member .torrent_table tr.rowb:hover {
+  background: color-mix(in srgb, var(--ln-gold) 34%, var(--ln-sheet)) !important;
+}
+
+html body.crumbs-member .torrent_table tr.group > td {
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  border-bottom: 1.5px solid var(--ln-ink) !important;
+}
+
+html body.crumbs-member .group_info {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+html body.crumbs-member .group_info strong,
+html body.crumbs-member .group_info > a,
+html body.crumbs-member .big_info .group_info > a:first-child {
+  font: italic 700 19px/1.25 var(--ln-serif) !important;
+  letter-spacing: 0 !important;
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member .group_info a:hover {
+  color: var(--ln-red) !important;
+  background: none !important;
+}
+
+html body.crumbs-member .group_info .tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
+html body.crumbs-member .edition_info,
+html body.crumbs-member .edition_info a {
+  color: var(--ln-ink-2) !important;
+  font: 400 12px/1.5 var(--ln-sans) !important;
+}
+
+html body.crumbs-member .edition_info a {
+  color: var(--ln-ink) !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+html body.crumbs-member .edition_info a:hover {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member .torrent_table .group_torrent > td:first-child {
+  padding-left: 14px !important;
+  color: var(--ln-ink-2) !important;
+  font: 400 11px/1.5 var(--ln-mono) !important;
+  white-space: nowrap;
+}
+
+html body.crumbs-member .torrent_table .group_torrent > td:first-child a {
+  color: var(--ln-ink) !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html body.crumbs-member .number_column,
+html body.crumbs-member .td_size {
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap;
+}
+
+/* Release page */
+html body.crumbs-member #torrents .crumbs-release-top {
+  padding: 16px !important;
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-left: 8px solid var(--ln-red) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 rgba(26, 22, 17, .16) !important;
+  gap: 20px !important;
+}
+
+html body.crumbs-member .crumbs-release-art .box,
+html body.crumbs-member .crumbs-release-art .head {
+  background: var(--ln-sheet) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.crumbs-member .crumbs-release .crumbs-release-meta {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 0 10px !important;
+  padding: 2px 9px !important;
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  font: 700 10px/1.6 var(--ln-sans) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-release-summary dt {
+  color: var(--ln-ink-2) !important;
+  font: 700 10px/1.5 var(--ln-sans) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-release-summary dd {
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member .crumbs-download,
+html body.crumbs-member #torrents .crumbs-release .crumbs-download {
+  display: inline-block !important;
+  padding: 11px 22px 10px !important;
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+  border: 2px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--ln-ink) !important;
+  font: 700 12px/1.3 var(--ln-sans) !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+
+html body.crumbs-member .crumbs-download::before {
+  content: "↓ ";
+}
+
+html body.crumbs-member .crumbs-download:hover,
+html body.crumbs-member #torrents .crumbs-release .crumbs-download:hover {
+  background: var(--ln-ink) !important;
+  color: var(--ln-gold) !important;
+  box-shadow: 4px 4px 0 var(--ln-red) !important;
+}
+
+html body.crumbs-member .crumbs-token-download {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--ln-ink-2) !important;
+  font: 400 11px/1.6 var(--ln-mono) !important;
+}
+
+html body.crumbs-member .crumbs-token-download a {
+  color: var(--ln-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html body.crumbs-member .crumbs-release-tools {
+  margin: 14px 0 0 !important;
+  border-top: 1.5px dashed var(--ln-line) !important;
+}
+
+html body.crumbs-member .crumbs-release-tools > summary,
+html body.crumbs-member .crumbs-latest summary {
+  width: fit-content !important;
+  padding: 7px 0 3px !important;
+  background: none !important;
+  color: var(--ln-ink) !important;
+  font: 700 10px/1.6 var(--ln-sans) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  cursor: pointer;
+}
+
+html body.crumbs-member :is(.crumbs-actions-menu, .crumbs-edition-menu, .crumbs-follow-choices) {
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(26, 22, 17, .2) !important;
+}
+
+html body.crumbs-member .crumbs-release-table {
+  width: 100% !important;
+  margin: 14px 0 !important;
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-collapse: collapse !important;
+}
+
+html body.crumbs-member .crumbs-release-table th {
+  padding: 7px 10px !important;
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  border: 0 !important;
+  font: 700 9.5px/1.5 var(--ln-sans) !important;
+  letter-spacing: .15em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+}
+
+html body.crumbs-member .crumbs-release-table td {
+  padding: 8px 10px !important;
+  background: var(--ln-sheet) !important;
+  color: var(--ln-ink) !important;
+  border-bottom: 1px solid var(--ln-line-soft) !important;
+  font-size: 12px !important;
+}
+
+html body.crumbs-member .crumbs-release-table tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+html body.crumbs-member .crumbs-release-table tr:hover td {
+  background: color-mix(in srgb, var(--ln-gold) 24%, var(--ln-sheet)) !important;
+}
+
+html body.crumbs-member .crumbs-release-table td a {
+  color: var(--ln-ink) !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html body.crumbs-member .crumbs-release-editions,
+html body.crumbs-member .crumbs-release-genres {
+  background: color-mix(in srgb, var(--ln-gold) 24%, var(--ln-sheet)) !important;
+  border: 1.5px dashed var(--ln-ink) !important;
+  border-radius: 0 !important;
+}
+
+html body.crumbs-member .crumbs-browse-drawer > td,
+html body.crumbs-member .crumbs-drawer-panel {
+  background: color-mix(in srgb, var(--ln-gold) 28%, var(--ln-sheet)) !important;
+  border-color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member .crumbs-browse-pagination,
+html body.crumbs-member .crumbs-browse-view-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: fit-content !important;
+  margin-top: 12px;
+  padding: 6px 8px !important;
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  box-shadow: 3px 3px 0 rgba(26, 22, 17, .18);
+}
+
+html body.crumbs-member .crumbs-browse-pagination a {
+  padding: 1px 6px !important;
+  font-weight: 700;
+}
+
+html body.crumbs-member .crumbs-browse-pagination a:hover {
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. SEED / LEECH / SNATCH, FLAGS, TAGS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member :is(.crumbs-count-seed, .crumbs-drawer-seed, .crumbs-seeders, .td_seeders, .crumbs-up, .is-good),
+html body.crumbs-member :is(.crumbs-count-seed, .crumbs-drawer-seed, .crumbs-seeders, .td_seeders, .crumbs-up, .is-good) *,
+html body.crumbs-member #torrent_table .td_seeders {
+  color: var(--ln-up) !important;
+  font-weight: 700 !important;
+}
+
+html body.crumbs-member :is(.crumbs-count-leech, .crumbs-drawer-leech, .crumbs-leechers, .td_leechers, .crumbs-down, .is-low),
+html body.crumbs-member :is(.crumbs-count-leech, .crumbs-drawer-leech, .crumbs-leechers, .td_leechers, .crumbs-down, .is-low) *,
+html body.crumbs-member #torrent_table .td_leechers {
+  color: var(--ln-down) !important;
+  font-weight: 700 !important;
+}
+
+html body.crumbs-member :is(.crumbs-count-snatch, .crumbs-drawer-snatch, .td_snatched, .td_snatches),
+html body.crumbs-member :is(.crumbs-count-snatch, .crumbs-drawer-snatch, .td_snatched, .td_snatches) * {
+  color: var(--ln-snatch) !important;
+  font-weight: 700 !important;
+}
+
+html body.crumbs-member .tl_free,
+html body.crumbs-member .crumbs-token-download,
+html body.crumbs-member .tl_notice {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  border: 1px solid var(--ln-ink) !important;
+  font: 700 9.5px/1.5 var(--ln-sans) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .crumbs-token-download {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip),
+html body.crumbs-member a:is(.tag, .tags) {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  border: 1px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 1.5px 1.5px 0 var(--ln-ink) !important;
+  font: 700 10px/1.55 var(--ln-sans) !important;
+  letter-spacing: .02em !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip):nth-child(3n+2) {
+  background: var(--ln-rose) !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip):nth-child(3n) {
+  background: var(--ln-sky) !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags li, #taglist td, .crumbs-release-genres) a:not(.remove, .brackets, .tooltip):hover,
+html body.crumbs-member a:is(.tag, .tags):hover {
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+  box-shadow: 1.5px 1.5px 0 var(--ln-ink) !important;
+}
+
+html body.crumbs-member :is(.tags, .box_tags, .crumbs-release-genres) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. FORMS, BUTTONS, MESSAGES
+   -------------------------------------------------------------------------- */
+html body.crumbs-member :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="image"], [type="reset"], [type="file"], [type="range"], [type="color"]), select, textarea) {
+  padding: 5px 8px !important;
+  background: var(--ln-white) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  font: 400 12px/1.4 var(--ln-sans) !important;
+}
+
+html body.crumbs-member :is(input, textarea, select):focus {
+  outline: none !important;
+  border-color: var(--ln-blue) !important;
+  box-shadow: 2px 2px 0 var(--ln-blue) !important;
+}
+
+html body.crumbs-member ::placeholder {
+  color: var(--ln-ink-3) !important;
+  opacity: 1 !important;
+  font-style: italic;
+}
+
+html body.crumbs-member :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--ln-red) !important;
+}
+
+html body.crumbs-member :is(input[type="submit"], input[type="button"], input[type="reset"]),
+html body.crumbs-member button:not(:empty, :has(svg, img)) {
+  padding: 6px 14px !important;
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 var(--ln-red) !important;
+  font: 700 10.5px/1.4 var(--ln-sans) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+
+html body.crumbs-member :is(input[type="submit"], input[type="button"], input[type="reset"]):hover,
+html body.crumbs-member button:not(:empty, :has(svg, img)):hover {
+  background: var(--ln-red) !important;
+  color: var(--ln-sheet) !important;
+  box-shadow: 3px 3px 0 var(--ln-ink) !important;
+}
+
+html body.crumbs-member :is(.crumbs-card-follow-form button, .crumbs-thanks-control button.crumbs-torrent-thanks) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member .alertbar {
+  padding: 9px 14px !important;
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--ln-ink) !important;
+  font: 700 12px/1.5 var(--ln-sans) !important;
+}
+
+html body.crumbs-member .alertbar a {
+  color: var(--ln-ink) !important;
+  text-decoration: underline !important;
+}
+
+html body.crumbs-member blockquote {
+  margin: 12px 0 !important;
+  padding: 10px 16px !important;
+  background: color-mix(in srgb, var(--ln-gold) 26%, var(--ln-sheet)) !important;
+  border: 0 !important;
+  border-left: 6px solid var(--ln-red) !important;
+  color: var(--ln-ink) !important;
+  font: italic 400 14px/1.65 var(--ln-serif) !important;
+}
+
+html body.crumbs-member :is(pre, code) {
+  padding: 1px 4px;
+  background: var(--ln-white) !important;
+  color: var(--ln-ink) !important;
+  border-radius: 0 !important;
+  font-family: var(--ln-mono) !important;
+  font-size: 12px !important;
+}
+
+html body.crumbs-member pre {
+  padding: 10px 12px !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. FORUM POSTS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member .forum_post {
+  --c: var(--ln-red);
+  --ht: var(--ln-sheet);
+  margin-bottom: 12px !important;
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(26, 22, 17, .16) !important;
+  overflow: hidden;
+}
+
+html body.crumbs-member .forum_post:nth-of-type(5n+1) { --c: var(--ln-blue); --ht: var(--ln-sheet); }
+html body.crumbs-member .forum_post:nth-of-type(5n+2) { --c: var(--ln-red); --ht: var(--ln-sheet); }
+html body.crumbs-member .forum_post:nth-of-type(5n+3) { --c: var(--ln-gold); --ht: var(--ln-ink); }
+html body.crumbs-member .forum_post:nth-of-type(5n+4) { --c: var(--ln-teal); --ht: var(--ln-sheet); }
+html body.crumbs-member .forum_post:nth-of-type(5n) { --c: var(--ln-rose); --ht: var(--ln-ink); }
+
+html body.crumbs-member .forum_post table {
+  background: transparent !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+html body.crumbs-member .forum_post td.avatar {
+  width: 92px !important;
+  padding: 10px !important;
+  background: color-mix(in srgb, var(--c) 32%, var(--ln-sheet)) !important;
+  border-right: 1.5px solid var(--ln-ink) !important;
+  vertical-align: top !important;
+}
+
+html body.crumbs-member .forum_post td.body {
+  padding: 10px 14px !important;
+  background: var(--ln-sheet) !important;
+  color: var(--ln-ink) !important;
+  border: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+html body.crumbs-member .forum_post td.body p {
+  margin: 4px 0 0 !important;
+}
+
+html body.crumbs-member .forum_post .time {
+  color: var(--ln-ink-3) !important;
+  font: 700 9.5px/1.5 var(--ln-sans) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. STATS PANELS / HOME CARDS / TAGS DIRECTORY
+   -------------------------------------------------------------------------- */
+html body.crumbs-member .stats-panel {
+  --c: var(--ln-red);
+  --ht: var(--ln-sheet);
+  background: var(--ln-sheet) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(26, 22, 17, .16) !important;
+}
+
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+1) { --c: var(--ln-red); --ht: var(--ln-sheet); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+2) { --c: var(--ln-blue); --ht: var(--ln-sheet); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+3) { --c: var(--ln-gold); --ht: var(--ln-ink); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+4) { --c: var(--ln-teal); --ht: var(--ln-sheet); }
+html body.crumbs-member .stats-grid .stats-panel:nth-child(5n+5) { --c: var(--ln-rose); --ht: var(--ln-ink); }
+
+html body.crumbs-member .stats-panel .stats-head {
+  padding: 6px 12px !important;
+  background: var(--c) !important;
+  color: var(--ht) !important;
+  border: 0 !important;
+  font: 700 10.5px/1.5 var(--ln-sans) !important;
+  letter-spacing: .15em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member .stats-panel .stats-head * {
+  color: inherit !important;
+}
+
+html body.crumbs-member #crumbs-freeleech-autobrr-announcement {
+  padding: 12px 16px !important;
+  background: color-mix(in srgb, var(--ln-gold) 34%, var(--ln-sheet)) !important;
+  border: 1.5px dashed var(--ln-ink) !important;
+}
+
+html body.crumbs-member #crumbs-tag-directory {
+  padding: 12px 14px !important;
+  background: color-mix(in srgb, var(--ln-teal) 12%, var(--ln-sheet)) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+}
+
+html body.crumbs-member #crumbs-browse-search {
+  margin-bottom: 12px !important;
+  background: none !important;
+}
+
+html body.crumbs-member .crumbs-progress-fill {
+  background: var(--ln-ink) !important;
+}
+
+html body.crumbs-member .crumbs-browse-view-toggle {
+  margin: 0 0 12px auto !important;
+}
+
+html body.crumbs-member #reply_box > h3,
+html body.crumbs-member #content > .thin > h3 {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 16px 0 8px !important;
+  padding: 2px 9px !important;
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  font: 700 10.5px/1.6 var(--ln-sans) !important;
+  letter-spacing: .15em !important;
+  text-transform: uppercase !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. USERNAME RANKS, TOOLTIPS, AUTOCOMPLETE, NOTIFICATIONS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member a.username {
+  font-weight: 700 !important;
+  color: #3d4650 !important;
+  text-decoration: none !important;
+}
+
+html body.crumbs-member a.username:hover {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+}
+
+html body.crumbs-member a.username.crumbs-class-3 { color: #1a1611 !important; }
+html body.crumbs-member a.username.crumbs-class-4 { color: #0b5e47 !important; }
+html body.crumbs-member a.username.crumbs-class-5 { color: #14528f !important; }
+html body.crumbs-member a.username.crumbs-class-25 { color: #0b3fae !important; }
+html body.crumbs-member a.username.crumbs-class-29 { color: #4a2fb0 !important; }
+html body.crumbs-member a.username.crumbs-class-28 { color: #7a2aa3 !important; }
+html body.crumbs-member a.username.crumbs-class-26 { color: #6e4f00 !important; }
+html body.crumbs-member a.username.crumbs-class-27 { color: var(--ln-ink) !important; background: var(--ln-gold) !important; padding: 0 4px !important; }
+html body.crumbs-member a.username.crumbs-class-24 { color: #005a66 !important; }
+html body.crumbs-member a.username.crumbs-class-21 { color: #7d4300 !important; }
+html body.crumbs-member a.username.crumbs-class-11 { color: #943c00 !important; }
+html body.crumbs-member a.username.crumbs-class-40 { color: #b01207 !important; }
+html body.crumbs-member a.username.crumbs-class-15 { color: #b3003c !important; }
+html body.crumbs-member #nav_userinfo > a.username { color: var(--ln-sheet) !important; }
+
+html body .tooltipster-sidetip .tooltipster-box {
+  background: var(--ln-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--ln-red) !important;
+}
+
+html body .tooltipster-sidetip .tooltipster-content {
+  color: var(--ln-sheet) !important;
+  font: 400 12px/1.5 var(--ln-sans) !important;
+}
+
+html body .autocomplete-suggestions {
+  background: var(--ln-sheet) !important;
+  color: var(--ln-ink) !important;
+  border: 1.5px solid var(--ln-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(26, 22, 17, .2) !important;
+}
+
+html body .autocomplete-suggestions .autocomplete-selected {
+  background: var(--ln-gold) !important;
+  color: var(--ln-ink) !important;
+}
+
+html body .autocomplete-menu.ac-rich {
+  --ac-menu-bg: var(--ln-sheet) !important;
+  --ac-menu-border: var(--ln-ink) !important;
+  --ac-menu-fg: var(--ln-ink) !important;
+  --ac-row-bg: var(--ln-white) !important;
+  --ac-row-border: transparent !important;
+  --ac-row-fg: var(--ln-ink) !important;
+  --ac-row-muted-fg: var(--ln-ink-2) !important;
+  --ac-row-bio-fg: var(--ln-ink-2) !important;
+  --ac-row-advanced-fg: var(--ln-ink) !important;
+  --ac-row-link-fg: var(--ln-ink) !important;
+  --ac-row-selected-bg: var(--ln-gold) !important;
+  --ac-row-selected-border: var(--ln-ink) !important;
+  --ac-row-selected-fg: var(--ln-ink) !important;
+  --ac-row-selected-muted-fg: var(--ln-ink-2) !important;
+  --ac-row-selected-bio-fg: var(--ln-ink-2) !important;
+  --ac-row-selected-advanced-fg: var(--ln-ink) !important;
+  --ac-row-selected-link-fg: var(--ln-ink) !important;
+  --ac-tag-bg: var(--ln-gold) !important;
+  --ac-tag-fg: var(--ln-ink) !important;
+  --ac-tag-border: var(--ln-ink) !important;
+  --ac-tag-hover-bg: var(--ln-red) !important;
+  --ac-tag-hover-fg: var(--ln-sheet) !important;
+  --ac-tag-selected-fg: var(--ln-ink) !important;
+}
+
+html body #noty_bottomRight_layout_container .noty_bar {
+  background: var(--ln-ink) !important;
+  color: var(--ln-sheet) !important;
+  border: 0 !important;
+  border-left: 6px solid var(--ln-red) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(26, 22, 17, .25) !important;
+  font-family: var(--ln-sans) !important;
+}
+
+html body #noty_bottomRight_layout_container .noty_bar * {
+  color: var(--ln-sheet) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. FOOTER
+   -------------------------------------------------------------------------- */
+html body.crumbs-member #footer {
+  margin: 28px 0 0 !important;
+  padding: 12px 0 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-top: 1.5px solid var(--ln-ink) !important;
+  color: var(--ln-ink-2) !important;
+  text-align: center !important;
+  font: 700 9.5px/1.9 var(--ln-sans) !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+}
+
+html body.crumbs-member #footer p {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--ln-ink-2) !important;
+}
+
+html body.crumbs-member #footer .footer-stats {
+  color: var(--ln-ink-3) !important;
+  letter-spacing: .1em !important;
+}
+
+html body.crumbs-member #footer a {
+  color: var(--ln-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  html body.crumbs-public .crumbs-entrance::before {
+    right: -300px;
+    opacity: .55;
+  }
+  html body.crumbs-member #userinfo {
+    padding-right: 0 !important;
+    justify-content: flex-end !important;
+  }
+  html body.crumbs-member #header {
+    gap: 10px 12px !important;
+    padding: 14px 16px 0 !important;
+  }
+  html body.crumbs-member #menu {
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    overflow-x: auto !important;
+  }
+  html body.crumbs-member #menu > ul {
+    flex-wrap: nowrap !important;
+    padding: 0 8px !important;
+  }
+  html body.crumbs-member #menu > ul > li {
+    flex: 0 0 auto !important;
+  }
+  html body.crumbs-member #searchbars {
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    padding: 10px 16px 12px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html body.crumbs-public .crumbs-entrance::before {
+    display: none !important;
+  }
+  html body.crumbs-public .crumbs-entrance::after {
+    font-size: 8px;
+    letter-spacing: .16em;
+  }
+  html body.crumbs-public .crumbs-poem {
+    font-size: 16px !important;
+  }
+  html body.crumbs-member #wrapper {
+    width: calc(100% - 24px) !important;
+  }
+  html body.crumbs-member #header {
+    box-shadow: 5px 5px 0 rgba(26, 22, 17, .92) !important;
+  }
+  html body.crumbs-member #logo,
+  html body.crumbs-member #logo a {
+    width: 200px !important;
+  }
+  html body.crumbs-member #userinfo {
+    flex: 1 1 100% !important;
+    justify-content: flex-start !important;
+    padding-bottom: 2px !important;
+  }
+  html body.crumbs-member #content h2,
+  html body.crumbs-member .crumbs-page-title {
+    font-size: 23px !important;
+  }
+  html body.crumbs-member #extra1,
+  html body.crumbs-member #extra4,
+  html body.crumbs-member #extra5 {
+    display: none !important;
+  }
+  html body.crumbs-member table.torrent_table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body.crumbs-member table.torrent_table td,
+  html body.crumbs-member table.torrent_table th {
+    white-space: nowrap !important;
+  }
+  html body.crumbs-member table.torrent_table .group_info {
+    min-width: 220px !important;
+    white-space: normal !important;
+  }
+  html body.crumbs-member #torrents .crumbs-release-top {
+    grid-template-columns: 1fr !important;
+  }
+  html body.crumbs-member #torrents .crumbs-release-summary,
+  html body.crumbs-member #torrents .crumbs-release-download {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.crumbs-member *,
+  html body.crumbs-public * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
