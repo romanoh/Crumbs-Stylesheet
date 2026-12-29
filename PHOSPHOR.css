@@ -750,6 +750,12 @@ html body.crumbs-member #userinfo #userinfo_minor::before {
 }
 
 html body.crumbs-member #userinfo #userinfo_minor::before {
+  content: "" !important;
+  display: block !important;
+  flex: 0 0 50px !important;
+  width: 50px !important;
+  height: 50px !important;
+  box-sizing: border-box !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2358ff9b' stroke-width='2.6'%3E%3Cpath d='M5 8l7 7 7-7'/%3E%3C/svg%3E") !important;
   background-size: 22px !important;
   background-position: center !important;
@@ -764,23 +770,59 @@ html body.crumbs-member #userinfo #userinfo_minor:hover::before {
   box-shadow: 0 0 14px rgba(88, 255, 155, .3) !important;
 }
 
-html body.crumbs-member #userinfo_minor:hover > li {
+/* "More" menu items: same look as the username menu (30px rows, centered
+   amber text, one thin line between rows, amber hover bar). */
+html body.crumbs-member #userinfo #userinfo_minor:hover {
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor:hover > li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 30px !important;
+  width: 160px !important;
+  height: 30px !important;
+  min-height: 0 !important;
+  max-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
   background: #04110a !important;
   border: 1px solid var(--ph-line) !important;
   border-top: 0 !important;
 }
 
-html body.crumbs-member #userinfo_minor a {
-  color: var(--ph-ink) !important;
-  font: 400 10.5px/1.9 var(--ph-mono) !important;
-  letter-spacing: .08em !important;
+html body.crumbs-member #userinfo #userinfo_minor:hover > li:first-of-type {
+  border-top: 1px solid var(--ph-line) !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor a {
+  color: var(--ph-amber) !important;
+  font: 400 10px/1 var(--ph-mono) !important;
+  letter-spacing: .06em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
 }
 
-html body.crumbs-member #userinfo_minor:hover a:hover {
-  background: var(--ph-green) !important;
-  color: #021208 !important;
+html body.crumbs-member #userinfo #userinfo_minor:hover a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+}
+
+html body.crumbs-member #userinfo #userinfo_minor:hover a:hover {
+  background: var(--ph-amber) !important;
+  color: #1a0d00 !important;
   text-shadow: none !important;
 }
 
