@@ -135,6 +135,15 @@ html body.crumbs-member :is(ul.collage_images li a img, .recent tr > td a img, .
   z-index: 3 !important;
 }
 
+/* On wide screens the forum avatar image has no position, so z-index has no
+   effect. Give it relative position (same layout) so it clears the CRT
+   layers. The stock mobile layout (max-width: 575px) keeps absolute. */
+@media (min-width: 576px) {
+  html body.crumbs-member .forum_post .avatar img {
+    position: relative !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
    2. PUBLIC GATE — BOOT SCREEN
    -------------------------------------------------------------------------- */
