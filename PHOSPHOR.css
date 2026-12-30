@@ -1871,6 +1871,28 @@ html body.crumbs-member pre {
 }
 
 /* --------------------------------------------------------------------------
+   7b. FORUM READ / UNREAD MARKERS
+   -------------------------------------------------------------------------- */
+html body.crumbs-member td.td_read::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0 auto;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+html body.crumbs-member td.td_read.read::before {
+  border: 1px solid var(--ph-dim);
+}
+
+html body.crumbs-member td.td_read.unread::before {
+  background: var(--ph-amber);
+  box-shadow: 0 0 8px rgba(255, 180, 84, .7);
+}
+
+/* --------------------------------------------------------------------------
    8. FORUM POSTS
    -------------------------------------------------------------------------- */
 html body.crumbs-member .forum_post {
