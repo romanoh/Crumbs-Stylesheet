@@ -1883,13 +1883,31 @@ html body.crumbs-member td.td_read::before {
   box-sizing: border-box;
 }
 
-html body.crumbs-member td.td_read.read::before {
+/* Read: open ring. Matches read, read_sticky, read_locked, read_locked_sticky. */
+html body.crumbs-member td.td_read:not([class*="unread"])::before {
   border: 1px solid var(--ph-dim);
 }
 
-html body.crumbs-member td.td_read.unread::before {
+/* Unread: amber dot. Matches unread, unread_sticky, unread_locked... */
+html body.crumbs-member td.td_read[class*="unread"]::before {
   background: var(--ph-amber);
   box-shadow: 0 0 8px rgba(255, 180, 84, .7);
+}
+
+/* Locked rows never show as unread. */
+html body.crumbs-member td.td_read[class*="unread"][class*="locked"]::before {
+  background: none;
+  box-shadow: none;
+  border: 1px solid var(--ph-dim);
+}
+
+/* Forums with no topics have no read/unread state: hide the dot and tooltip. */
+html body.crumbs-member table.forum_index tr:has(> td.td_forum):not(:has(.last_topic)) > td.td_read {
+  pointer-events: none;
+}
+
+html body.crumbs-member table.forum_index tr:has(> td.td_forum):not(:has(.last_topic)) > td.td_read::before {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
