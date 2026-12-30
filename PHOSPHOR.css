@@ -1913,6 +1913,12 @@ html body.crumbs-member table.forum_index tr:has(> td.td_forum):not(:has(.last_t
 /* --------------------------------------------------------------------------
    8. FORUM POSTS
    -------------------------------------------------------------------------- */
+/* The BBCode toolbar is one scrolling row. Let it shrink so the post editor
+   stays inside the page frame instead of pushing the post table wider. */
+html body.crumbs-member .crumbs-bbcode-row {
+  contain: inline-size;
+}
+
 html body.crumbs-member .forum_post {
   --c: var(--ph-green);
   margin-bottom: 10px !important;
