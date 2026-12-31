@@ -32,7 +32,7 @@
   --cf-line: #51413f;
   --cf-line-soft: #3a2f2d;
   --cf-green: #7fb56a;
-  --cf-red: #e0705f;
+  --cf-red: #d9a06b;
   --cf-gold: #f9e340;
   --cf-blue: #a8bfd9;
   --cf-sans: system-ui, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
@@ -552,12 +552,13 @@ html body.crumbs-member #userinfo_username > #nav_userinfo > a.username::before 
   opacity: .55;
 }
 
-/* Username hover: floating Settings / Logout menu under the chip */
+/* Username hover: floating Settings / Logout menu under the chip.
+   The chip keeps its normal size on hover so the header does not move. */
 html body.crumbs-member #userinfo > #userinfo_username:hover {
   position: relative !important;
   flex-flow: row nowrap !important;
   align-items: center !important;
-  height: 44px !important;
+  height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   overflow: visible !important;
@@ -567,7 +568,7 @@ html body.crumbs-member #userinfo > #userinfo_username:hover {
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
   position: absolute !important;
-  top: 44px !important;
+  top: calc(100% + 4px) !important;
   bottom: auto !important;
   left: 40px !important;
   right: 0 !important;
@@ -593,7 +594,7 @@ html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit {
 }
 
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
-  top: 76px !important;
+  top: calc(100% + 36px) !important;
   border-top: 0 !important;
   border-radius: 0 0 .35rem .35rem !important;
 }
@@ -1153,6 +1154,14 @@ html body.crumbs-member #discog_table tr.group {
   background: #3a3331 !important;
 }
 
+html body.crumbs-member .torrent_table tr.crumbs-format-row {
+  background: var(--cf-row-b) !important;
+}
+
+html body.crumbs-member .torrent_table tr.crumbs-format-row:hover {
+  background: #453b37 !important;
+}
+
 html body.crumbs-member .torrent_table tr.group > td:first-child {
   box-shadow: inset 3px 0 0 var(--cf-copper) !important;
 }
@@ -1322,6 +1331,21 @@ html body.crumbs-member .crumbs-download:hover,
 html body.crumbs-member #torrents .crumbs-release .crumbs-download:hover {
   background: linear-gradient(#e0cdb8, #fffcf6) !important;
   color: #1d1c1c !important;
+}
+
+/* The release page has its own grey download button rules; keep it cream. */
+html body#torrents.crumbs-member .crumbs-modern-ready .crumbs-download {
+  background: linear-gradient(#c2a285, #e6d5c0) !important;
+  color: #1d1c1c !important;
+  border: 0 !important;
+  border-radius: .35rem !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .32) !important;
+}
+
+html body#torrents.crumbs-member .crumbs-modern-ready .crumbs-download:hover {
+  background: linear-gradient(#e0cdb8, #fffcf6) !important;
+  color: #1d1c1c !important;
+  border: 0 !important;
 }
 
 html body.crumbs-member .crumbs-token-download {
@@ -1550,6 +1574,59 @@ html body.crumbs-member :is(.tags, .box_tags, .crumbs-release-genres) {
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   6b. NO RED — keep the coffee palette where the site uses red accents
+   -------------------------------------------------------------------------- */
+/* Leech / down counters (site rules force #f06464 on the user bar). */
+html body.crumbs-member.crumbs-member #userinfo_stats > #stats_leeching,
+html body.crumbs-member.crumbs-member #userinfo_stats > #stats_leeching a,
+html body.crumbs-member.crumbs-member #userinfo_stats > #stats_leeching .stat {
+  color: var(--cf-red) !important;
+}
+
+/* Staff applications banner link. */
+html body.crumbs-member #wrapper #content #crumbs-staff-applications-preview > a#crumbs-staff-applications-cta {
+  color: var(--cf-copper-hi) !important;
+}
+
+/* Donate heart: show it as a coffee-coloured text heart, not a red emoji. */
+html body.crumbs-member #nav_donate .tooltip::after {
+  content: "\2665\FE0E" !important;
+  color: var(--cf-copper-hi) !important;
+}
+
+/* Release page leech colours. */
+html body#torrents.crumbs-member .crumbs-modern-ready :is(.crumbs-leechers, .crumbs-count-leech, .crumbs-drawer-leech) {
+  color: var(--cf-red) !important;
+}
+
+html body.crumbs-member .torrent_table :is(td.leechers, td.td_leechers, .leechers, .td_leechers),
+html body#torrents.crumbs-member #wrapper #content #torrent_details.torrent_table :is(td.leechers, td.td_leechers, .leechers, .td_leechers) {
+  color: var(--cf-red) !important;
+}
+
+html body.crumbs-member .crumbs-thanks-message {
+  color: var(--cf-copper-hi) !important;
+}
+
+/* Top 10 active filter link. */
+html body.crumbs-member .crumbs-top10-chart-nav a[aria-current="page"] {
+  color: var(--cf-copper-hi) !important;
+}
+
+/* Vote arrows and site message colours. */
+html body.crumbs-member :is(.small_downvote, .small_downvoted, .vote_album_down, .vote_artist_down, .vote_tag_down) {
+  color: var(--cf-red) !important;
+}
+
+html body.crumbs-member :is(.error, .invalid, .new, .warning, .r00, .r01, .r02, .r03, .r04, .r05, .r06, .r07, .r08, .r09) {
+  color: var(--cf-red) !important;
+}
+
+html body.crumbs-member strong.important_text {
+  color: var(--cf-red) !important;
 }
 
 /* --------------------------------------------------------------------------
