@@ -2149,6 +2149,18 @@ html body.crumbs-member #footer a {
   }
 }
 
+/* Artist discography: the site's phone layout (575px and below) turns the
+   table rows into flex boxes, which breaks the scrolling table above. Keep
+   real table rows and cells so all columns stay readable. */
+@media (max-width: 575px) {
+  html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr {
+    display: table-row !important;
+  }
+  html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table :is(td, th) {
+    display: table-cell !important;
+  }
+}
+
 @media (max-width: 1100px) {
   /* Artist pages: below the site's 1101px sidebar breakpoint, stack the
      sidebar under the releases so the discography table is not clipped. */
