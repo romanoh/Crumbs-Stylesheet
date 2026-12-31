@@ -1992,6 +1992,12 @@ html body.crumbs-member .forum_post .time {
 /* --------------------------------------------------------------------------
    9. STATS PANELS / HOME CARDS / TAGS DIRECTORY
    -------------------------------------------------------------------------- */
+/* Align the stats grid with the page content edge (site adds 4px side margins). */
+html body.crumbs-member .stats-grid {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
 html body.crumbs-member .stats-panel {
   --c: var(--ph-green);
   background: rgba(7, 20, 12, .74) !important;
