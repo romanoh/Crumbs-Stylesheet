@@ -552,12 +552,13 @@ html body.crumbs-member #userinfo_username > #nav_userinfo > a.username::before 
   opacity: .55;
 }
 
-/* Username hover: floating Settings / Logout menu under the chip */
+/* Username hover: floating Settings / Logout menu under the chip.
+   The chip keeps its normal size on hover so the header does not move. */
 html body.crumbs-member #userinfo > #userinfo_username:hover {
   position: relative !important;
   flex-flow: row nowrap !important;
   align-items: center !important;
-  height: 44px !important;
+  height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   overflow: visible !important;
@@ -567,7 +568,7 @@ html body.crumbs-member #userinfo > #userinfo_username:hover {
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit,
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
   position: absolute !important;
-  top: 44px !important;
+  top: calc(100% + 4px) !important;
   bottom: auto !important;
   left: 40px !important;
   right: 0 !important;
@@ -593,7 +594,7 @@ html body.crumbs-member #userinfo > #userinfo_username:hover #nav_useredit {
 }
 
 html body.crumbs-member #userinfo > #userinfo_username:hover #nav_logout {
-  top: 76px !important;
+  top: calc(100% + 36px) !important;
   border-top: 0 !important;
   border-radius: 0 0 .35rem .35rem !important;
 }
