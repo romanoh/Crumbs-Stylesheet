@@ -1915,6 +1915,15 @@ html body.crumbs-member td.td_read[class*="unread"][class*="locked"]::before {
   border: 1px solid var(--ph-dim);
 }
 
+/* Sticky topics: diamond marker instead of the round dot.
+   Read sticky is an open diamond, unread sticky is a filled amber diamond. */
+html body.crumbs-member td.td_read[class*="sticky"]::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
 /* Forums with no topics have no read/unread state: hide the dot and tooltip. */
 html body.crumbs-member table.forum_index tr:has(> td.td_forum):not(:has(.last_topic)) > td.td_read {
   pointer-events: none;
