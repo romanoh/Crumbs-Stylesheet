@@ -1055,6 +1055,21 @@ html body.crumbs-member #discog_table > .box.center {
   box-shadow: none !important;
 }
 
+/* Artist discography: the dense table scrolls inside its box when it is wider
+   than the frame, so the Download column is not clipped. */
+html body#artist.crumbs-member #discog_table .torrent_table {
+  display: block !important;
+  table-layout: fixed !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+html body#artist.crumbs-member #discog_table .torrent_table :is(td, th) {
+  overflow-wrap: anywhere !important;
+}
+
 html body.crumbs-member .group ~ .group_torrent.edition {
   background: var(--cf-row-b) !important;
 }
@@ -1751,6 +1766,15 @@ html body.crumbs-member td.td_read[class*="unread"][class*="locked"]::before {
   border: 1px solid var(--cf-dim);
 }
 
+/* Sticky topics: diamond marker instead of the round dot.
+   Read sticky is an open diamond, unread sticky is a filled copper diamond. */
+html body.crumbs-member td.td_read[class*="sticky"]::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
 /* Empty forums have no read state: hide the dot. */
 html body.crumbs-member table.forum_index tr:has(> td.td_forum):not(:has(.last_topic)) > td.td_read {
   pointer-events: none;
@@ -2102,6 +2126,13 @@ html body.crumbs-member #footer a {
     position: static !important;
     left: auto !important;
     margin: 0 0 6px !important;
+  }
+  /* Tighter cells so the discography table fits on narrow screens. */
+  html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table :is(td, th) {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
   }
 }
 
