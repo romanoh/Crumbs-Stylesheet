@@ -1,11 +1,14 @@
 @charset "UTF-8";
 /* ==========================================================================
    CRUMBS.WTF — "COFEE"
-   A warm coffee-house theme for the Crumbs Gazelle tracker, built after
-   REDStage-Coffee: dark roast panels, cream text, copper accents, rounded
-   corners, soft shadows and the system sans font. No glow, no scanlines.
+   A warm coffee-house theme for the Crumbs Gazelle tracker.
+   Dark roast panels, cream text, copper accents, rounded corners, soft
+   shadows and the system sans font. No glow, no scanlines.
    Covers body.crumbs-public (entrance + login) and body.crumbs-member.
    Single-file custom stylesheet; imports the stock base first.
+
+   Author: Romano
+   Last changed: 2026-12-31
    ========================================================================== */
 @import url("https://crumbs.wtf/static/styles/crumbs/style.css");
 
