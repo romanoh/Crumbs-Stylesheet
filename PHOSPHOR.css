@@ -1288,6 +1288,7 @@ html body#artist.crumbs-member #discog_table .torrent_table :is(td, th) {
 /* Artist discography: the release card sits in an empty collapse gutter, so
    its left line does not line up with the section header above. Drop the
    empty gutter and let the card start at the table edge. */
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.artist-discog-section-header > td.small,
 html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group > td.td_collapse {
   display: none !important;
 }
@@ -1295,6 +1296,38 @@ html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_tabl
 html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group > td.td_info {
   padding-left: 0 !important;
   border-left: 0 !important;
+}
+
+/* Artist discography: the card "Created" block must sit over the Created
+   column of the release table (10% of the row), with the Download column
+   (9%) left of it. */
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group .crumbs-card-header:has(.group_image) {
+  grid-template-columns: 120px minmax(0, 1fr) 10% 9% !important;
+}
+
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group .crumbs-card-header:not(:has(.group_image)) {
+  grid-template-columns: minmax(0, 1fr) 10% 9% !important;
+}
+
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group .crumbs-card-header:has(.group_image) .crumbs-card-metrics > .crumbs-card-metric:last-child {
+  grid-column: 3 !important;
+}
+
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group .crumbs-card-header:not(:has(.group_image)) .crumbs-card-metrics > .crumbs-card-metric:last-child {
+  grid-column: 2 !important;
+}
+
+/* Artist discography: the section header "Created" label must sit over the
+   Created column too, not at the far right edge. The site's phone layout
+   flows these cells, so this applies from 576px up. */
+@media (min-width: 576px) {
+  html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.artist-discog-section-header > td.m_th_left {
+    width: 81% !important;
+  }
+  html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.artist-discog-section-header > td.nobr {
+    width: 19% !important;
+    text-align: left !important;
+  }
 }
 
 html body.crumbs-member .head :is(a, strong, span, h3, h4),
