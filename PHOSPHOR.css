@@ -1285,6 +1285,18 @@ html body#artist.crumbs-member #discog_table .torrent_table :is(td, th) {
   overflow-wrap: anywhere !important;
 }
 
+/* Artist discography: the release card sits in an empty collapse gutter, so
+   its left line does not line up with the section header above. Drop the
+   empty gutter and let the card start at the table edge. */
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group > td.td_collapse {
+  display: none !important;
+}
+
+html body#artist.crumbs-member #content > .thin.crumbs-profile-page #discog_table .torrent_table tr.group > td.td_info {
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+
 html body.crumbs-member .head :is(a, strong, span, h3, h4),
 html body.crumbs-member .colhead :is(a, strong, span) {
   color: inherit !important;
